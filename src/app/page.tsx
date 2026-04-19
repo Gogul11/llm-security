@@ -35,51 +35,11 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "LLM Security Labs - Interactive Playground",
-    "description": "Interactive threat model diagram and labs for learning LLM security vulnerabilities",
-    "url": "https://www.llm-sec.dev",
-    "mainEntity": {
-      "@type": "LearningResource",
-      "name": "Interactive LLM Threat Model",
-      "description": "Visual representation of LLM security vulnerabilities and attack vectors",
-      "educationalLevel": "Intermediate",
-      "teaches": [
-        "Prompt Injection",
-        "Insecure Output Handling",
-        "Training Data Poisoning",
-        "Model Denial of Service",
-        "Supply Chain Vulnerabilities",
-        "Sensitive Information Disclosure",
-        "Insecure Plugin Design",
-        "Excessive Agency",
-        "Overreliance",
-        "Model Theft"
-      ],
-      "learningResourceType": "Interactive Diagram",
-      "interactivityType": "active",
-      "educationalUse": "instruction"
-    },
-    "breadcrumb": {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://www.llm-sec.dev"
-        }
-      ]
-    }
-  };
-
+  
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <main className="min-h-screen bg-[#0a0e14] text-white p-8 relative bg-noise scanline-effect vignette">
         <div className="max-w-7xl mx-auto space-y-12">
@@ -92,7 +52,7 @@ export default function Home() {
                   <div className="w-3 h-3 rounded-full bg-[#ff006e]"></div>
                   <div className="w-3 h-3 rounded-full bg-[#ffbe0b]"></div>
                   <div className="w-3 h-3 rounded-full bg-[#00ff9f]"></div>
-                  <span className="ml-2 text-[#8892a6]">system@llm-sec:~$</span>
+                  <span className="ml-2 text-[#8892a6]">ist@llm-sec:~$</span>
                 </div>
               </div>
 

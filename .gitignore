@@ -77,3 +77,5 @@ seed_dummy_users.sql
 # Claude Code
 .claude/
 !.claude/commands/
+
+.env
