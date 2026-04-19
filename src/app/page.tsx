@@ -1,5 +1,5 @@
 import { ThreatModelDiagram } from '@/components/ThreatModelDiagram'
-import Image from 'next/image'
+import Link from 'next/link'
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -125,6 +125,27 @@ export default function Home() {
               Explore interactive labs, experiment with real-world attack vectors,
               and learn defensive techniques through practical experience.
             </p>
+
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <Link
+                href="/october/register"
+                className="rounded-lg border border-cyan-400/30 bg-[#1a1f2e] px-5 py-3 text-sm font-medium text-cyan-300 transition-colors hover:border-cyan-400/60 hover:text-white"
+              >
+                Register
+              </Link>
+              <Link
+                href="/october/login"
+                className="rounded-lg border border-cyan-400/30 bg-[#1a1f2e] px-5 py-3 text-sm font-medium text-cyan-300 transition-colors hover:border-cyan-400/60 hover:text-white"
+              >
+                Login
+              </Link>
+              <Link
+                href="/october"
+                className="rounded-lg border border-[#ffbe0b]/30 bg-[#1a1f2e] px-5 py-3 text-sm font-medium text-[#ffbe0b] transition-colors hover:border-[#ffbe0b]/60 hover:text-white"
+              >
+                Assessment
+              </Link>
+            </div>
 
             {/* System Status */}
             <div className="inline-flex items-center gap-3 font-mono text-xs text-[#8892a6] bg-[#1a1f2e] px-4 py-2 rounded border border-[#00ff9f]/20">
