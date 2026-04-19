@@ -22,8 +22,8 @@ export async function validateLevelAccess(
     const supabase = createServerClient()
 
     // Get user's completed levels
-    const { data: progress, error } = await supabase
-      .from('level_progress')
+    const progressTable = supabase.from('level_progress') as any
+    const { data: progress, error } = await progressTable
       .select('level_id, is_completed')
       .eq('user_id', userId)
       .eq('is_completed', true)
@@ -37,7 +37,7 @@ export async function validateLevelAccess(
     }
 
     // Get all completed level numbers
-    const completedLevels = (progress || []).map(p => parseInt(p.level_id))
+    const completedLevels = ((progress || []) as Array<{ level_id: string }>).map((p) => parseInt(p.level_id))
 
     // User must have completed the previous level
     const previousLevel = requestedLevel - 1

@@ -13,11 +13,11 @@ export async function POST(req: NextRequest) {
     }
 
     const supabase = createServerClient()
+    const progressTable = supabase.from('level_progress') as any
     const now = new Date().toISOString()
 
     // Update progress to completed
-    const { data, error } = await supabase
-      .from('level_progress')
+    const { data, error } = await progressTable
       .update({
         is_completed: true,
         flag_captured: true,

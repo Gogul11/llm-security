@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react'
 import { createBrowserClient } from '@/lib/supabase'
 import { syncLabProgress } from '@/lib/lab-progress'
+import { USER_STORAGE_KEY, USERNAME_STORAGE_KEY, clearAppLocalStorage } from '@/lib/auth'
 import type { CTFUser, LevelProgress, LabProgress } from '@/lib/database.types'
 
 interface OctoberContextType {
@@ -25,7 +26,7 @@ export function OctoberProvider({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(true)
 
   const refreshUser = async () => {
-    const userId = localStorage.getItem('october_ctf_user_id')
+    const userId = localStorage.getItem(USER_STORAGE_KEY)
     if (!userId) {
       setUser(null)
       setIsLoading(false)
@@ -45,15 +46,15 @@ export function OctoberProvider({ children }: { children: React.ReactNode }) {
     } catch (error) {
       console.error('Failed to fetch user:', error)
       setUser(null)
-      localStorage.removeItem('october_ctf_user_id')
-      localStorage.removeItem('october_ctf_username')
+      localStorage.removeItem(USER_STORAGE_KEY)
+      localStorage.removeItem(USERNAME_STORAGE_KEY)
     } finally {
       setIsLoading(false)
     }
   }
 
   const refreshProgress = async () => {
-    const userId = localStorage.getItem('october_ctf_user_id')
+    const userId = localStorage.getItem(USER_STORAGE_KEY)
     if (!userId) return
 
     try {
@@ -72,7 +73,7 @@ export function OctoberProvider({ children }: { children: React.ReactNode }) {
   }
 
   const refreshLabProgress = async () => {
-    const userId = localStorage.getItem('october_ctf_user_id')
+    const userId = localStorage.getItem(USER_STORAGE_KEY)
     if (!userId) return
 
     try {
@@ -95,8 +96,8 @@ export function OctoberProvider({ children }: { children: React.ReactNode }) {
     setUser(null)
     setUserProgress([])
     setUserLabProgress([])
-    localStorage.removeItem('october_ctf_user_id')
-    localStorage.removeItem('october_ctf_username')
+    clearAppLocalStorage()
+    window.dispatchEvent(new Event('lab-progress-updated'))
   }
 
   useEffect(() => {

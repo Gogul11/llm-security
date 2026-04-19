@@ -4,14 +4,14 @@ import { useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { Shield, User, Mail, Trophy, Loader2 } from 'lucide-react'
-import { createBrowserClient, supabaseHelpers } from '@/lib/supabase'
 import { useOctober } from '@/contexts/OctoberContext'
+import { USER_STORAGE_KEY, USERNAME_STORAGE_KEY } from '@/lib/auth'
 
 export default function OctoberRegisterPage() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const { refreshUser } = useOctober()
-  const redirectTarget = searchParams.get('redirect') || '/assessments'
+  const redirectTarget = '/assessments/login'
   const [formData, setFormData] = useState({
     username: '',
     name: '',
@@ -44,33 +44,33 @@ export default function OctoberRegisterPage() {
         throw new Error('Roll number is required')
       }
 
-      const supabase = createBrowserClient()
-
-      const user = await supabaseHelpers.getOrCreateUser(supabase, {
-        username: formData.username.trim(),
-        name: formData.name.trim(),
-        rollno: formData.rollno.trim(),
-        display_name: formData.name.trim(),
-        email: formData.email.trim() || null,
-        challenge_points: 0,
-        lab_points: 0
+      const response = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          username: formData.username,
+          name: formData.name,
+          rollno: formData.rollno,
+          email: formData.email
+        })
       })
 
-      // Store user ID in localStorage
-      localStorage.setItem('october_ctf_user_id', user.id)
-      localStorage.setItem('october_ctf_username', user.username)
+      const data = await response.json()
 
-      // Update context so the /assessments page sees the authenticated user
+      if (!response.ok || !data.user) {
+        throw new Error(data.error || 'Failed to register. Please try again.')
+      }
+
+      localStorage.setItem(USER_STORAGE_KEY, data.user.id)
+      localStorage.setItem(USERNAME_STORAGE_KEY, data.user.username)
       await refreshUser()
 
       router.push(redirectTarget)
     } catch (err: any) {
       console.error('Registration error:', err)
-      if (err.message?.includes('duplicate key')) {
-        setError('Username or roll number already exists. Please use different details.')
-      } else {
-        setError(err.message || 'Failed to register. Please try again.')
-      }
+      setError(err.message || 'Failed to register. Please try again.')
     } finally {
       setIsLoading(false)
     }
@@ -246,24 +246,6 @@ export default function OctoberRegisterPage() {
               )}
             </button>
           </form>
-
-          {/* Features */}
-          <div className="mt-8 pt-8 border-t border-gray-800">
-            <p className="text-sm text-gray-400 mb-4 text-center">What you get:</p>
-            <div className="space-y-3">
-              {[
-                '📊 Track your progress across all levels',
-                '🏆 Compete on the global leaderboard',
-                '🎓 Earn a completion certificate',
-                '⏱️ View your time and hint statistics'
-              ].map((feature) => (
-                <div key={feature} className="flex items-center gap-3 text-sm text-gray-300">
-                  <div className="w-1.5 h-1.5 bg-orange-400 rounded-full"></div>
-                  <span>{feature}</span>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
       </div>
     </main>

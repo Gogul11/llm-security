@@ -19,6 +19,8 @@ export interface Database {
           rollno: string | null
           name: string | null
           email: string | null
+          room_id: string | null
+          is_admin: boolean
           created_at: string
           updated_at: string
           display_name: string | null
@@ -35,6 +37,8 @@ export interface Database {
           rollno?: string | null
           name?: string | null
           email?: string | null
+          room_id?: string | null
+          is_admin?: boolean
           created_at?: string
           updated_at?: string
           display_name?: string | null
@@ -51,6 +55,8 @@ export interface Database {
           rollno?: string | null
           name?: string | null
           email?: string | null
+          room_id?: string | null
+          is_admin?: boolean
           created_at?: string
           updated_at?: string
           display_name?: string | null
@@ -60,6 +66,35 @@ export interface Database {
           total_time_spent?: number
           challenge_points?: number
           lab_points?: number
+        }
+      }
+      rooms: {
+        Row: {
+          id: string
+          name: string
+          code: string
+          description: string | null
+          created_by: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          name: string
+          code: string
+          description?: string | null
+          created_by?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          name?: string
+          code?: string
+          description?: string | null
+          created_by?: string | null
+          created_at?: string
+          updated_at?: string
         }
       }
       lab_progress: {
@@ -244,6 +279,10 @@ export type LevelProgressUpdate = Database['public']['Tables']['level_progress']
 export type LabProgress = Database['public']['Tables']['lab_progress']['Row']
 export type LabProgressInsert = Database['public']['Tables']['lab_progress']['Insert']
 export type LabProgressUpdate = Database['public']['Tables']['lab_progress']['Update']
+
+export type Room = Database['public']['Tables']['rooms']['Row']
+export type RoomInsert = Database['public']['Tables']['rooms']['Insert']
+export type RoomUpdate = Database['public']['Tables']['rooms']['Update']
 
 export type ChatMessage = Database['public']['Tables']['chat_messages']['Row']
 export type ChatMessageInsert = Database['public']['Tables']['chat_messages']['Insert']

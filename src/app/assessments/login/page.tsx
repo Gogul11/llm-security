@@ -3,10 +3,9 @@
 import { useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
-import { Shield, User, Loader2, LogIn } from 'lucide-react'
-import { createBrowserClient } from '@/lib/supabase'
+import { Shield, User, Loader2, LogIn, KeyRound } from 'lucide-react'
 import { useOctober } from '@/contexts/OctoberContext'
-import type { CTFUser } from '@/lib/database.types'
+import { USER_STORAGE_KEY, USERNAME_STORAGE_KEY } from '@/lib/auth'
 
 export default function OctoberLoginPage() {
   const router = useRouter()
@@ -15,6 +14,7 @@ export default function OctoberLoginPage() {
   const redirectTarget = searchParams.get('redirect') || '/assessments'
   const [rollno, setRollno] = useState('')
   const [name, setName] = useState('')
+  const [roomCode, setRoomCode] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -28,30 +28,30 @@ export default function OctoberLoginPage() {
         throw new Error('Roll number and name are required')
       }
 
-      const supabase = createBrowserClient()
+      const response = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          rollno,
+          name,
+          roomCode
+        })
+      })
 
-      // Check if user exists
-      const { data: user, error: fetchError } = await supabase
-        .from('ctf_users')
-        .select('*')
-        .eq('rollno', rollno.trim())
-        .eq('name', name.trim())
-        .single()
+      const data = await response.json()
 
-      const resolvedUser = user as CTFUser | null
-
-      if (fetchError || !resolvedUser) {
-        throw new Error('No user found with that roll number and name. Please register first.')
+      if (!response.ok || !data.user) {
+        throw new Error(data.error || 'Failed to login. Please try again.')
       }
 
-      // Store user ID in localStorage
-      localStorage.setItem('october_ctf_user_id', resolvedUser.id)
-      localStorage.setItem('october_ctf_username', resolvedUser.username)
+      localStorage.setItem(USER_STORAGE_KEY, data.user.id)
+      localStorage.setItem(USERNAME_STORAGE_KEY, data.user.username)
 
-      // Update context so the /assessments page sees the authenticated user
       await refreshUser()
 
-      router.push(redirectTarget)
+      router.push(data.redirectTo || redirectTarget)
     } catch (err: any) {
       console.error('Login error:', err)
       setError(err.message || 'Failed to login. Please try again.')
@@ -118,6 +118,23 @@ export default function OctoberLoginPage() {
               </div>
             </div>
 
+            <div>
+              <label htmlFor="roomCode" className="block text-sm font-medium text-gray-300 mb-2">
+                Room Code
+              </label>
+              <div className="relative">
+                <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                <input
+                  type="text"
+                  id="roomCode"
+                  value={roomCode}
+                  onChange={(e) => setRoomCode(e.target.value.toUpperCase())}
+                  className="w-full pl-10 pr-4 py-3 uppercase bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
+                  placeholder="Enter your room code"
+                />
+              </div>
+            </div>
+
             {/* Error Message */}
             {error && (
               <div className="bg-red-900/30 border border-red-500/50 text-red-400 px-4 py-3 rounded-lg text-sm">
@@ -174,7 +191,7 @@ export default function OctoberLoginPage() {
           <p className="text-sm text-gray-300">
             <span className="text-cyan-400 font-medium">New here?</span>
             <br />
-            You can try Level 1 without registering, or register to track your progress!
+            Ask your instructor for the room code, then register to access labs and assessments.
           </p>
         </div>
       </div>

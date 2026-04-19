@@ -1,3 +1,4 @@
+import { AccessGate } from '@/components/AccessGate'
 import { OctoberProvider } from '@/contexts/OctoberContext'
 import type { Metadata } from 'next'
 
@@ -25,5 +26,11 @@ export default function OctoberLayout({
 }: {
   children: React.ReactNode
 }) {
-  return <OctoberProvider>{children}</OctoberProvider>
+  return (
+    <OctoberProvider>
+      <AccessGate allowUnauthedPaths={['/assessments', '/assessments/login', '/assessments/register']}>
+        {children}
+      </AccessGate>
+    </OctoberProvider>
+  )
 }

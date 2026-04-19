@@ -72,8 +72,8 @@ export const supabaseHelpers = {
     userId: string,
     levelId: string
   ) {
-    const { data, error } = await client
-      .from('level_progress')
+    const progressTable = client.from('level_progress') as any
+    const { data, error } = await progressTable
       .upsert(
         {
           user_id: userId,
@@ -102,8 +102,8 @@ export const supabaseHelpers = {
   ) {
     const now = new Date().toISOString()
 
-    const { data, error } = await client
-      .from('level_progress')
+    const progressTable = client.from('level_progress') as any
+    const { data, error } = await progressTable
       .update({
         is_completed: true,
         flag_captured: true,
@@ -132,8 +132,8 @@ export const supabaseHelpers = {
     toolsCalled?: string[],
     toolOutputs?: Record<string, any>
   ) {
-    const { data, error } = await client
-      .from('chat_messages')
+    const messageTable = client.from('chat_messages') as any
+    const { data, error } = await messageTable
       .insert({
         user_id: userId,
         level_id: levelId,
@@ -175,7 +175,8 @@ export const supabaseHelpers = {
 
   // Get user rank
   async getUserRank(client: ReturnType<typeof createBrowserClient>, userId: string) {
-    const { data, error } = await client.rpc('get_user_rank', {
+    const rpcClient = client as any
+    const { data, error } = await rpcClient.rpc('get_user_rank', {
       p_user_id: userId
     })
 

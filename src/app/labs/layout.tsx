@@ -1,4 +1,4 @@
-import { LabsAccessGate } from '@/components/LabsAccessGate'
+import { AccessGate } from '@/components/AccessGate'
 import { OctoberProvider } from '@/contexts/OctoberContext'
 import type { Metadata } from "next";
 
@@ -36,7 +36,7 @@ export default function LabsLayout({
 }) {
     return (
         <OctoberProvider>
-            <LabsAccessGate>{children}</LabsAccessGate>
+            <AccessGate>{children}</AccessGate>
         </OctoberProvider>
     );
 } 

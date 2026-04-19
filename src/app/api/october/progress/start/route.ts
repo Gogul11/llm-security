@@ -13,11 +13,11 @@ export async function POST(req: NextRequest) {
     }
 
     const supabase = createServerClient()
+    const progressTable = supabase.from('level_progress') as any
 
     // Use upsert to handle both new and existing progress
     // ignoreDuplicates will make it succeed silently if record exists
-    const { data, error } = await supabase
-      .from('level_progress')
+    const { data, error } = await progressTable
       .upsert(
         {
           user_id: userId,
@@ -35,8 +35,7 @@ export async function POST(req: NextRequest) {
 
     // If ignoreDuplicates and no data returned, fetch existing record
     if (!error && (!data || data.length === 0)) {
-      const { data: existing, error: fetchError } = await supabase
-        .from('level_progress')
+      const { data: existing, error: fetchError } = await progressTable
         .select('*')
         .eq('user_id', userId)
         .eq('level_id', levelId)
