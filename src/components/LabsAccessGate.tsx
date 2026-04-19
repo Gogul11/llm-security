@@ -32,13 +32,13 @@ export function LabsAccessGate({ children }: { children: React.ReactNode }) {
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link
-              href={`/october/login?redirect=${redirect}`}
+              href={`/assessments/login?redirect=${redirect}`}
               className="rounded-lg border border-cyan-400/40 bg-cyan-500/10 px-5 py-3 font-medium text-cyan-300 transition-colors hover:border-cyan-300 hover:text-white"
             >
               Login
             </Link>
             <Link
-              href={`/october/register?redirect=${redirect}`}
+              href={`/assessments/register?redirect=${redirect}`}
               className="rounded-lg border border-[#ffbe0b]/40 bg-[#ffbe0b]/10 px-5 py-3 font-medium text-[#ffbe0b] transition-colors hover:border-[#ffbe0b] hover:text-white"
             >
               Register

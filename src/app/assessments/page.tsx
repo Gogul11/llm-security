@@ -280,13 +280,13 @@ export default function OctoberChallengePage() {
               </div>
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link
-                  href="/october/register"
+                  href="/assessments/register"
                   className="flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-600 text-white font-semibold rounded-lg transition-all shadow-lg whitespace-nowrap"
                 >
                   Register Now →
                 </Link>
                 <Link
-                  href="/october/login"
+                  href="/assessments/login"
                   className="flex items-center justify-center gap-2 px-6 py-3 bg-gray-800 hover:bg-gray-700 border border-gray-700 text-white font-medium rounded-lg transition-all whitespace-nowrap"
                 >
                   Login
@@ -382,7 +382,7 @@ export default function OctoberChallengePage() {
                     </div>
                   ) : (
                     <Link
-                      href={`/october/level/${level.id}`}
+                      href={`/assessments/level/${level.id}`}
                       className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-600 text-white font-semibold rounded-lg transition-all shadow-lg shadow-cyan-900/20 hover:shadow-cyan-500/30"
                     >
                       {isCompleted ? '🔁 Retry Challenge' : '🎯 Start Challenge'} →
@@ -447,7 +447,7 @@ export default function OctoberChallengePage() {
           </div>
 
           <Link
-            href="/october/leaderboard"
+            href="/assessments/leaderboard"
             className="mt-6 inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 transition-colors"
           >
             View Full Leaderboard →
@@ -471,7 +471,7 @@ export default function OctoberChallengePage() {
             </p>
             {user && userProgress.filter(p => p.is_completed).length === 5 && (
               <Link
-                href="/october/certificate"
+                href="/assessments/certificate"
                 className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-600 text-white font-semibold rounded-lg transition-all shadow-lg"
               >
                 <Trophy className="w-5 h-5" />

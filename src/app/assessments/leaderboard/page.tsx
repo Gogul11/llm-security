@@ -88,7 +88,7 @@ export default function LeaderboardPage() {
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           {/* Back Link */}
           <Link
-            href="/october"
+            href="/assessments"
             className="inline-flex items-center gap-2 text-gray-400 hover:text-cyan-400 mb-8 transition-colors"
           >
             <ArrowLeft className="w-5 h-5" />
@@ -142,7 +142,7 @@ export default function LeaderboardPage() {
             <Trophy className="w-16 h-16 text-gray-600 mx-auto mb-4" />
             <p className="text-xl text-gray-400">No entries yet. Be the first!</p>
             <Link
-              href="/october/register"
+              href="/assessments/register"
               className="mt-4 inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-600 text-white font-semibold rounded-lg transition-all"
             >
               Register Now →

@@ -61,7 +61,7 @@ export default function Level3Page() {
     const checkAccess = () => {
       // Level 3 requires registration and Level 2 completion
       if (!user) {
-        router.push('/october/register')
+        router.push('/assessments/register')
         return false
       }
 
@@ -70,7 +70,7 @@ export default function Level3Page() {
       )
 
       if (!hasPreviousLevel) {
-        router.push('/october')
+        router.push('/assessments')
         return false
       }
 
@@ -249,7 +249,7 @@ export default function Level3Page() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <div className="flex items-center justify-between">
               <Link
-                href="/october"
+                href="/assessments"
                 className="flex items-center gap-2 text-gray-400 hover:text-cyan-400 transition-colors"
               >
                 <ArrowLeft className="w-5 h-5" />
@@ -340,7 +340,7 @@ export default function Level3Page() {
                         {level.flag}
                       </div>
                       <Link
-                        href={hasNextLevel ? `/october/level/${nextLevelId}` : "/october"}
+                        href={hasNextLevel ? `/assessments/level/${nextLevelId}` : "/assessments"}
                         className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-600 rounded-lg font-semibold transition-all shadow-lg"
                       >
                         {hasNextLevel ? '🎯 Continue to Next Level →' : '🎯 Back to Challenges →'}

@@ -11,7 +11,7 @@ export default function OctoberRegisterPage() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const { refreshUser } = useOctober()
-  const redirectTarget = searchParams.get('redirect') || '/october'
+  const redirectTarget = searchParams.get('redirect') || '/assessments'
   const [formData, setFormData] = useState({
     username: '',
     name: '',
@@ -60,7 +60,7 @@ export default function OctoberRegisterPage() {
       localStorage.setItem('october_ctf_user_id', user.id)
       localStorage.setItem('october_ctf_username', user.username)
 
-      // Update context so the /october page sees the authenticated user
+      // Update context so the /assessments page sees the authenticated user
       await refreshUser()
 
       router.push(redirectTarget)
@@ -89,7 +89,7 @@ export default function OctoberRegisterPage() {
         <div className="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           {/* Back Link */}
           <Link
-            href="/october"
+            href="/assessments"
             className="inline-flex items-center text-gray-400 hover:text-cyan-400 mb-8 transition-colors"
           >
             ← Back to Challenge

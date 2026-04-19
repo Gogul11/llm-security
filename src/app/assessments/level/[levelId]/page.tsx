@@ -136,7 +136,7 @@ export default function LevelPage() {
 
       // Other levels require registration
       if (!user) {
-        router.push('/october/register')
+        router.push('/assessments/register')
         return false
       }
 
@@ -147,7 +147,7 @@ export default function LevelPage() {
       )
 
       if (!hasPreviousLevel) {
-        router.push('/october')
+        router.push('/assessments')
         return false
       }
 
@@ -316,7 +316,7 @@ export default function LevelPage() {
       <div className="min-h-screen bg-[#0a0e14] text-white flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-3xl font-bold mb-4">Level Not Found</h1>
-          <Link href="/october" className="text-cyan-400 hover:text-cyan-300">
+          <Link href="/assessments" className="text-cyan-400 hover:text-cyan-300">
             ← Back to Challenge
           </Link>
         </div>
@@ -339,7 +339,7 @@ export default function LevelPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center justify-between">
             <Link
-              href="/october"
+              href="/assessments"
               className="flex items-center gap-2 text-gray-400 hover:text-cyan-400 transition-colors"
             >
               <ArrowLeft className="w-5 h-5" />
@@ -394,7 +394,7 @@ export default function LevelPage() {
                       {level.flag}
                     </div>
                     <Link
-                      href={hasNextLevel ? `/october/level/${nextLevelId}` : "/october"}
+                      href={hasNextLevel ? `/assessments/level/${nextLevelId}` : "/assessments"}
                       className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-600 rounded-lg font-semibold transition-all shadow-lg"
                     >
                       {hasNextLevel ? '🎯 Continue to Next Level →' : '🎯 Back to Challenges →'}

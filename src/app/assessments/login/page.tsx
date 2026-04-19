@@ -12,7 +12,7 @@ export default function OctoberLoginPage() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const { refreshUser } = useOctober()
-  const redirectTarget = searchParams.get('redirect') || '/october'
+  const redirectTarget = searchParams.get('redirect') || '/assessments'
   const [rollno, setRollno] = useState('')
   const [name, setName] = useState('')
   const [isLoading, setIsLoading] = useState(false)
@@ -48,7 +48,7 @@ export default function OctoberLoginPage() {
       localStorage.setItem('october_ctf_user_id', resolvedUser.id)
       localStorage.setItem('october_ctf_username', resolvedUser.username)
 
-      // Update context so the /october page sees the authenticated user
+      // Update context so the /assessments page sees the authenticated user
       await refreshUser()
 
       router.push(redirectTarget)
@@ -150,7 +150,7 @@ export default function OctoberLoginPage() {
             <p className="text-gray-400 text-sm">
               Don't have an account?{' '}
               <Link
-                href={`/october/register?redirect=${encodeURIComponent(redirectTarget)}`}
+                href={`/assessments/register?redirect=${encodeURIComponent(redirectTarget)}`}
                 className="text-cyan-400 hover:text-cyan-300 font-medium transition-colors"
               >
                 Register here
@@ -161,7 +161,7 @@ export default function OctoberLoginPage() {
           {/* Back Link */}
           <div className="mt-4 text-center">
             <Link
-              href="/october"
+              href="/assessments"
               className="text-gray-500 hover:text-gray-400 text-sm transition-colors"
             >
               ← Back to Challenge

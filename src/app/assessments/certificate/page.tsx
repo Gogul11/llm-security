@@ -126,7 +126,7 @@ export default function CertificatePage() {
       <main className="min-h-screen bg-[#0a0e14] text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <Link
-            href="/october"
+            href="/assessments"
             className="inline-flex items-center gap-2 text-gray-400 hover:text-cyan-400 mb-8 transition-colors"
           >
             <ArrowLeft className="w-5 h-5" />
@@ -139,7 +139,7 @@ export default function CertificatePage() {
               You need to register and complete all 5 levels to earn your certificate.
             </p>
             <Link
-              href="/october/register"
+              href="/assessments/register"
               className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-600 text-white font-semibold rounded-lg transition-all"
             >
               Register Now →
@@ -156,7 +156,7 @@ export default function CertificatePage() {
         {/* Header */}
         <div className="mb-8">
           <Link
-            href="/october"
+            href="/assessments"
             className="inline-flex items-center gap-2 text-gray-400 hover:text-cyan-400 mb-8 transition-colors"
           >
             <ArrowLeft className="w-5 h-5" />
@@ -251,7 +251,7 @@ export default function CertificatePage() {
               {completedLevels}/5 Levels Completed
             </div>
             <Link
-              href="/october"
+              href="/assessments"
               className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-600 text-white font-semibold rounded-lg transition-all"
             >
               Continue Challenge →

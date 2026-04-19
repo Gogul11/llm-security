@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "October Agent Security Challenge 2025",
     description: "5 progressive CTF levels teaching cutting-edge AI agent security. Based on real CVEs from 2025.",
-    url: "https://www.llm-sec.dev/october",
+    url: "https://www.llm-sec.dev/assessments",
   }
 }
 

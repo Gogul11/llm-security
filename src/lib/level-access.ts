@@ -14,7 +14,7 @@ export async function validateLevelAccess(
   if (!userId) {
     return {
       allowed: false,
-      error: 'You must register to access levels beyond Level 1. Please visit /october/register'
+      error: 'You must register to access levels beyond Level 1. Please visit /assessments/register'
     }
   }
 
