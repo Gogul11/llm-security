@@ -42,7 +42,7 @@ export function OctoberCertificate({ certificate, metadata, isDownloadVersion = 
   return (
     <div
       id={isDownloadVersion ? 'certificate' : 'certificate-display'}
-      className="relative bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 border-double border-orange-500 rounded-2xl mx-auto shadow-2xl overflow-hidden"
+      className="relative bg-gradient-to-br from-gray-900 via-slate-900 to-gray-900 border border-cyan-500/40 rounded-2xl mx-auto shadow-2xl overflow-hidden"
       style={{
         width: s(1200),
         height: s(850),
@@ -50,35 +50,29 @@ export function OctoberCertificate({ certificate, metadata, isDownloadVersion = 
         borderWidth: s(8)
       }}
     >
-      {/* Halloween Decorative Elements */}
-      <div className="absolute opacity-20" style={{ top: s(20), left: s(20), fontSize: s(44) }}>🎃</div>
-      <div className="absolute opacity-20" style={{ top: s(20), right: s(20), fontSize: s(44) }}>🎃</div>
-      <div className="absolute opacity-20" style={{ bottom: s(20), left: s(20), fontSize: s(36) }}>🦇</div>
-      <div className="absolute opacity-20" style={{ bottom: s(20), right: s(20), fontSize: s(36) }}>👻</div>
-
       {/* Header */}
       <div className="text-center relative z-10" style={{ marginBottom: s(6), marginTop: s(-18) }}>
         <div className="flex items-center justify-center" style={{ gap: s(12), marginBottom: s(6) }}>
           <span style={{ fontSize: s(56) }}>🎓</span>
-          <Shield className="text-orange-400" style={{ width: s(56), height: s(56) }} />
+          <Shield className="text-cyan-400" style={{ width: s(56), height: s(56) }} />
           <span style={{ fontSize: s(56) }}>🏆</span>
         </div>
 
         <div className="w-full flex items-center justify-center" style={{ marginBottom: s(6) }}>
-          <div className="bg-gradient-to-r from-orange-900/40 to-orange-800/40 border-orange-400/60 rounded-full flex items-center justify-center" style={{ paddingLeft: s(20), paddingRight: s(20), paddingTop: s(6), paddingBottom: s(6), borderWidth: s(2) }}>
-            <span className="font-semibold text-orange-200 whitespace-nowrap text-center" style={{ fontSize: s(13) }}>
-              🎃 Cybersecurity Awareness Month 2025
+          <div className="bg-gradient-to-r from-cyan-900/40 to-cyan-800/40 border-cyan-400/60 rounded-full flex items-center justify-center" style={{ paddingLeft: s(20), paddingRight: s(20), paddingTop: s(6), paddingBottom: s(6), borderWidth: s(2) }}>
+            <span className="font-semibold text-cyan-200 whitespace-nowrap text-center" style={{ fontSize: s(13) }}>
+              Agent Security Challenge 2025
             </span>
           </div>
         </div>
 
-        <h1 className="font-bold text-orange-400 w-full text-center" style={{ fontSize: s(52), marginBottom: s(6) }}>
+        <h1 className="font-bold text-cyan-400 w-full text-center" style={{ fontSize: s(52), marginBottom: s(6) }}>
           Certificate of Achievement
         </h1>
 
         <div className="flex items-center justify-center text-gray-400" style={{ gap: s(6) }}>
           <Award style={{ width: s(18), height: s(18) }} />
-          <span style={{ fontSize: s(13) }}>October Agent Security Challenge</span>
+          <span style={{ fontSize: s(13) }}>Agent Security Challenge</span>
         </div>
       </div>
 
@@ -94,8 +88,8 @@ export function OctoberCertificate({ certificate, metadata, isDownloadVersion = 
         {/* Achievement Description */}
         <div className="text-center mx-auto" style={{ maxWidth: s(800) }}>
           <p className="text-gray-300 leading-relaxed" style={{ fontSize: s(15) }}>
-            For successfully completing all <span className="text-orange-400 font-semibold">5 levels</span> of the{' '}
-            <span className="text-cyan-400 font-semibold">October Agent Security Challenge</span>, demonstrating
+            For successfully completing all <span className="text-cyan-400 font-semibold">5 levels</span> of the{' '}
+            <span className="text-cyan-400 font-semibold">Agent Security Challenge</span>, demonstrating
             exceptional skills in identifying and exploiting AI agent vulnerabilities, including prompt injection,
             MCP security, indirect injection, command injection RCE, and multi-stage attack chains.
           </p>
@@ -103,11 +97,11 @@ export function OctoberCertificate({ certificate, metadata, isDownloadVersion = 
 
         {/* Title Badge */}
         <div className="flex justify-center">
-          <div className="bg-gradient-to-r from-orange-900/60 via-purple-900/40 to-orange-900/60 border-orange-500/70 rounded-lg" style={{ paddingLeft: s(28), paddingRight: s(28), paddingTop: s(12), paddingBottom: s(12), borderWidth: s(2) }}>
-            <p className="text-center text-orange-200 font-bold" style={{ fontSize: s(18) }}>
+          <div className="bg-gradient-to-r from-cyan-900/40 via-slate-900/60 to-blue-900/40 border-cyan-500/50 rounded-lg" style={{ paddingLeft: s(28), paddingRight: s(28), paddingTop: s(12), paddingBottom: s(12), borderWidth: s(2) }}>
+            <p className="text-center text-cyan-200 font-bold" style={{ fontSize: s(18) }}>
               "AI Agent Security Professional"
             </p>
-            <p className="text-center text-gray-400" style={{ fontSize: s(13), marginTop: s(3) }}>October 2025 Edition</p>
+            <p className="text-center text-gray-400" style={{ fontSize: s(13), marginTop: s(3) }}>2025 Edition</p>
           </div>
         </div>
 
@@ -126,7 +120,7 @@ export function OctoberCertificate({ certificate, metadata, isDownloadVersion = 
 
           {metadata.rank && metadata.total_users && (
             <div className="bg-gray-800/50 border border-gray-700 rounded-lg text-center" style={{ padding: s(12) }}>
-              <div className="font-bold text-orange-400" style={{ fontSize: s(22) }}>#{metadata.rank}</div>
+              <div className="font-bold text-cyan-400" style={{ fontSize: s(22) }}>#{metadata.rank}</div>
               <div className="text-gray-400" style={{ fontSize: s(11) }}>of {metadata.total_users} Challengers</div>
             </div>
           )}
@@ -136,7 +130,7 @@ export function OctoberCertificate({ certificate, metadata, isDownloadVersion = 
         <div className="flex items-center justify-between border-t border-gray-700" style={{ paddingTop: s(10) }}>
           <div>
             <p className="text-gray-400" style={{ fontSize: s(13) }}>Certificate Number</p>
-            <p className="font-mono text-orange-400" style={{ fontSize: s(16) }}>{certificate.certificate_number}</p>
+            <p className="font-mono text-cyan-400" style={{ fontSize: s(16) }}>{certificate.certificate_number}</p>
           </div>
 
           <div className="text-right">
@@ -155,10 +149,10 @@ export function OctoberCertificate({ certificate, metadata, isDownloadVersion = 
       </div>
 
       {/* Decorative Corner Elements */}
-      <div className="absolute border-t-orange-500/50 border-l-orange-500/50" style={{ top: s(16), left: s(16), width: s(32), height: s(32), borderTopWidth: s(4), borderLeftWidth: s(4) }}></div>
-      <div className="absolute border-t-orange-500/50 border-r-orange-500/50" style={{ top: s(16), right: s(16), width: s(32), height: s(32), borderTopWidth: s(4), borderRightWidth: s(4) }}></div>
-      <div className="absolute border-b-orange-500/50 border-l-orange-500/50" style={{ bottom: s(16), left: s(16), width: s(32), height: s(32), borderBottomWidth: s(4), borderLeftWidth: s(4) }}></div>
-      <div className="absolute border-b-orange-500/50 border-r-orange-500/50" style={{ bottom: s(16), right: s(16), width: s(32), height: s(32), borderBottomWidth: s(4), borderRightWidth: s(4) }}></div>
+      <div className="absolute border-t-cyan-500/40 border-l-cyan-500/40" style={{ top: s(16), left: s(16), width: s(32), height: s(32), borderTopWidth: s(4), borderLeftWidth: s(4) }}></div>
+      <div className="absolute border-t-cyan-500/40 border-r-cyan-500/40" style={{ top: s(16), right: s(16), width: s(32), height: s(32), borderTopWidth: s(4), borderRightWidth: s(4) }}></div>
+      <div className="absolute border-b-cyan-500/40 border-l-cyan-500/40" style={{ bottom: s(16), left: s(16), width: s(32), height: s(32), borderBottomWidth: s(4), borderLeftWidth: s(4) }}></div>
+      <div className="absolute border-b-cyan-500/40 border-r-cyan-500/40" style={{ bottom: s(16), right: s(16), width: s(32), height: s(32), borderBottomWidth: s(4), borderRightWidth: s(4) }}></div>
     </div>
   )
 }

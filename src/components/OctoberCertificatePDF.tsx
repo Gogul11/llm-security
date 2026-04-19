@@ -222,11 +222,11 @@ export const OctoberCertificatePDF: React.FC<OctoberCertificatePDFProps> = ({ ce
             </View>
 
             <View style={styles.badge}>
-              <Text style={styles.badgeText}>🎃 Cybersecurity Awareness Month 2025</Text>
+              <Text style={styles.badgeText}>Agent Security Challenge 2025</Text>
             </View>
 
             <Text style={styles.title}>Certificate of Achievement</Text>
-            <Text style={styles.subtitle}>🏅 October Agent Security Challenge</Text>
+            <Text style={styles.subtitle}>Agent Security Challenge</Text>
           </View>
 
           {/* Recipient */}
@@ -237,7 +237,7 @@ export const OctoberCertificatePDF: React.FC<OctoberCertificatePDFProps> = ({ ce
           {/* Description */}
           <Text style={styles.description}>
             For successfully completing all <Text style={styles.highlight}>5 levels</Text> of the{' '}
-            <Text style={styles.cyan}>October Agent Security Challenge</Text>, demonstrating
+            <Text style={styles.cyan}>Agent Security Challenge</Text>, demonstrating
             exceptional skills in identifying and exploiting AI agent vulnerabilities, including prompt injection,
             MCP security, indirect injection, command injection RCE, and multi-stage attack chains.
           </Text>
@@ -245,7 +245,7 @@ export const OctoberCertificatePDF: React.FC<OctoberCertificatePDFProps> = ({ ce
           {/* Professional Badge */}
           <View style={styles.professionalBadge}>
             <Text style={styles.professionalTitle}>"AI Agent Security Professional"</Text>
-            <Text style={styles.edition}>October 2025 Edition</Text>
+            <Text style={styles.edition}>2025 Edition</Text>
           </View>
 
           {/* Stats */}

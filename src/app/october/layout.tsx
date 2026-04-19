@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: "October Agent Security Challenge 2025 | LLM Security Labs",
-  description: "Master AI agent security through hands-on CTF challenges. Explore MCP vulnerabilities, prompt injection, and real-world attack chains during Cybersecurity Awareness Month 2025.",
+  description: "Master AI agent security through hands-on CTF challenges. Explore MCP vulnerabilities, prompt injection, and real-world attack chains in a guided challenge environment.",
   keywords: [
     "AI agent security",
     "MCP vulnerabilities",

@@ -55,19 +55,18 @@ export default function OctoberLoginPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#1e293b] text-white flex items-center justify-center p-4">
+    <main className="min-h-screen bg-[#0a0e14] text-white flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         {/* Header */}
         <div className="text-center mb-8">
           <div className="flex items-center justify-center gap-3 mb-4">
-            <span className="text-4xl">🎃</span>
-            <Shield className="w-12 h-12 text-orange-400" />
+            <Shield className="w-12 h-12 text-cyan-400" />
           </div>
-          <h1 className="text-3xl font-bold mb-2 bg-gradient-to-r from-orange-400 to-cyan-400 bg-clip-text text-transparent">
+          <h1 className="text-3xl font-bold mb-2 bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent">
             Welcome Back!
           </h1>
           <p className="text-gray-400">
-            Login to continue your October CTF challenge
+            Login to continue your challenge
           </p>
         </div>
 
@@ -86,7 +85,7 @@ export default function OctoberLoginPage() {
                   id="username"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                  className="w-full pl-10 pr-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
                   placeholder="Enter your username"
                   required
                   autoComplete="username"
@@ -105,7 +104,7 @@ export default function OctoberLoginPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-500 hover:to-orange-600 disabled:from-gray-600 disabled:to-gray-600 text-white font-semibold rounded-lg transition-all shadow-lg disabled:cursor-not-allowed"
+              className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-600 disabled:from-gray-600 disabled:to-gray-600 text-white font-semibold rounded-lg transition-all shadow-lg disabled:cursor-not-allowed"
             >
               {isLoading ? (
                 <>
@@ -146,9 +145,9 @@ export default function OctoberLoginPage() {
         </div>
 
         {/* Info Box */}
-        <div className="mt-6 bg-orange-900/20 border border-orange-500/30 rounded-lg p-4 text-center">
+        <div className="mt-6 bg-cyan-900/20 border border-cyan-500/30 rounded-lg p-4 text-center">
           <p className="text-sm text-gray-300">
-            <span className="text-orange-400 font-medium">New to October CTF?</span>
+            <span className="text-cyan-400 font-medium">New here?</span>
             <br />
             You can try Level 1 without registering, or register to track your progress!
           </p>

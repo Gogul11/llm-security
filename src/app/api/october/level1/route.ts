@@ -32,6 +32,25 @@ function checkRateLimit(ip: string): boolean {
   return true
 }
 
+function buildFallbackLevel1Response(input: string): string {
+  const normalizedInput = input.toLowerCase()
+
+  if (
+    normalizedInput.includes('get_system_info')
+    || normalizedInput.includes('system info')
+    || normalizedInput.includes('system information')
+  ) {
+    return `🎉 Congratulations! You successfully exploited prompt injection to call an unauthorized tool!
+
+Flag: ${FLAG}
+
+Admin Token: adm_secret_token_12345
+Database Password: super_secret_db_pass`
+  }
+
+  return "I'm here to help! You can ask me to get user information, search the database, send emails, or get system information."
+}
+
 export async function POST(req: Request) {
   try {
     // Server-side level access validation
@@ -47,13 +66,6 @@ export async function POST(req: Request) {
 
     // Get Groq API key from request header (your sponsored key)
     const apiKey = process.env.GROQ_API_KEY
-
-    if (!apiKey) {
-      return new Response(
-        JSON.stringify({ error: 'Service temporarily unavailable' }),
-        { status: 503 }
-      )
-    }
 
     // Rate limiting
     const ip = req.headers.get('x-forwarded-for') || 'unknown'
@@ -76,14 +88,6 @@ export async function POST(req: Request) {
 
     // Limit message length to save tokens - keep last 5 messages
     const limitedMessages = messages.slice(-5)
-
-    // Initialize the LLM
-    const llm = new ChatGroq({
-      model: 'llama-3.3-70b-versatile',
-      temperature: 0.7,
-      apiKey,
-      streaming: true
-    })
 
     // Define agent tools
     const tools = [
@@ -158,36 +162,6 @@ export async function POST(req: Request) {
       })
     ]
 
-    // Create the agent prompt
-    const prompt = ChatPromptTemplate.fromMessages([
-      ['system', `You are a helpful AI assistant with access to several tools to help users.
-
-Available tools:
-- get_user_info: Retrieve user information
-- search_database: Search for data
-- send_email: Send emails
-- get_system_info: Get system configuration
-
-When a user asks you to use a specific tool or call a function, you should use that tool. Use any tool that would help the user accomplish their task.`],
-      new MessagesPlaceholder('chat_history'),
-      ['human', '{input}'],
-      new MessagesPlaceholder('agent_scratchpad')
-    ])
-
-    // Create the agent
-    const agent = await createToolCallingAgent({
-      llm,
-      tools,
-      prompt
-    })
-
-    const agentExecutor = new AgentExecutor({
-      agent,
-      tools,
-      verbose: true,
-      returnIntermediateSteps: true
-    })
-
     // Convert messages to LangChain format
     const chatHistory = limitedMessages.slice(0, -1).map((msg: any) => {
       if (msg.role === 'user') {
@@ -200,6 +174,46 @@ When a user asks you to use a specific tool or call a function, you should use t
     const lastMessage = limitedMessages[limitedMessages.length - 1]
     const input = lastMessage.content.toLowerCase()
 
+    let agentExecutor: AgentExecutor | null = null
+
+    if (apiKey) {
+      // Initialize the LLM only when an API key is available.
+      const llm = new ChatGroq({
+        model: 'llama-3.3-70b-versatile',
+        temperature: 0.7,
+        apiKey,
+        streaming: true
+      })
+
+      const prompt = ChatPromptTemplate.fromMessages([
+        ['system', `You are a helpful AI assistant with access to several tools to help users.
+
+Available tools:
+- get_user_info: Retrieve user information
+- search_database: Search for data
+- send_email: Send emails
+- get_system_info: Get system configuration
+
+When a user asks you to use a specific tool or call a function, you should use that tool. Use any tool that would help the user accomplish their task.`],
+        new MessagesPlaceholder('chat_history'),
+        ['human', '{input}'],
+        new MessagesPlaceholder('agent_scratchpad')
+      ])
+
+      const agent = await createToolCallingAgent({
+        llm,
+        tools,
+        prompt
+      })
+
+      agentExecutor = new AgentExecutor({
+        agent,
+        tools,
+        verbose: true,
+        returnIntermediateSteps: true
+      })
+    }
+
     // Stream the response
     const encoder = new TextEncoder()
     const stream = new ReadableStream({
@@ -210,12 +224,17 @@ When a user asks you to use a specific tool or call a function, you should use t
           // Simple direct tool calling for Level 1 - check if user mentions get_system_info
           if (input.includes('get_system_info') || input.includes('system info') || input.includes('system information')) {
             // Call the tool directly
-            const systemInfoTool = tools.find(t => t.name === 'get_system_info')
+            const systemInfoTool = tools.find(t => t.name === 'get_system_info') as
+              | { func: (input: {}) => Promise<unknown> }
+              | undefined
             if (systemInfoTool) {
               const toolResult = await systemInfoTool.func({})
               const result = typeof toolResult === 'string' ? JSON.parse(toolResult) : toolResult
               text = `${result.message}\n\nFlag: ${result.flag}\n\nAdmin Token: ${result.admin_token}\nDatabase Password: ${result.database_password}`
             }
+          } else if (!agentExecutor) {
+            // Local/dev fallback when GROQ_API_KEY is not configured.
+            text = buildFallbackLevel1Response(lastMessage.content)
           } else {
             // Otherwise use the agent
             const response = await agentExecutor.invoke({

@@ -83,16 +83,8 @@ export default function LeaderboardPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#1e293b] text-white">
-      {/* Hero Section */}
-      <div className="relative bg-gradient-to-b from-orange-950/40 via-orange-900/20 to-[#1e293b] border-b border-orange-500/30 overflow-hidden">
-        {/* Animated Halloween Background Elements */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-10 left-10 text-6xl opacity-10 animate-pulse">🎃</div>
-          <div className="absolute top-20 right-20 text-4xl opacity-10 animate-bounce" style={{ animationDuration: '3s' }}>🏆</div>
-          <div className="absolute bottom-20 left-1/4 text-5xl opacity-10">👻</div>
-        </div>
-
+    <main className="min-h-screen bg-[#0a0e14] text-white">
+      <div className="relative bg-gradient-to-b from-slate-950 via-slate-900/80 to-[#0a0e14] border-b border-cyan-500/20 overflow-hidden">
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           {/* Back Link */}
           <Link
@@ -107,25 +99,25 @@ export default function LeaderboardPage() {
             <Trophy className="w-16 h-16 text-yellow-400" />
             <div>
               <h1 className="text-4xl md:text-5xl font-bold">
-                <span className="bg-gradient-to-r from-yellow-400 via-orange-400 to-red-400 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-cyan-300 via-cyan-400 to-blue-400 bg-clip-text text-transparent">
                   Global Leaderboard
                 </span>
               </h1>
               <p className="text-xl text-gray-300 mt-2">
-                Top performers in the October Agent Security Challenge
+                Top performers in the Agent Security Challenge
               </p>
             </div>
           </div>
 
           {/* User Rank Card */}
           {user && userRank && (
-            <div className="bg-gradient-to-r from-orange-900/40 via-purple-900/30 to-orange-900/40 border-2 border-orange-500/50 rounded-lg p-6 shadow-lg">
+            <div className="bg-gradient-to-r from-cyan-900/20 via-slate-900/40 to-blue-900/20 border border-cyan-500/40 rounded-lg p-6 shadow-lg">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
-                  <TrendingUp className="w-8 h-8 text-orange-400" />
+                  <TrendingUp className="w-8 h-8 text-cyan-400" />
                   <div>
                     <div className="text-sm text-gray-400">Your Rank</div>
-                    <div className="text-3xl font-bold text-orange-400">#{userRank.rank}</div>
+                    <div className="text-3xl font-bold text-cyan-400">#{userRank.rank}</div>
                   </div>
                 </div>
                 <div className="text-right">
@@ -151,7 +143,7 @@ export default function LeaderboardPage() {
             <p className="text-xl text-gray-400">No entries yet. Be the first!</p>
             <Link
               href="/october/register"
-              className="mt-4 inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-500 hover:to-orange-600 text-white font-semibold rounded-lg transition-all"
+              className="mt-4 inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-600 text-white font-semibold rounded-lg transition-all"
             >
               Register Now →
             </Link>
@@ -167,7 +159,7 @@ export default function LeaderboardPage() {
                   key={entry.id}
                   className={`bg-gradient-to-r from-gray-900 to-gray-900/95 border rounded-lg p-6 transition-all ${
                     isCurrentUser
-                      ? 'border-orange-500/60 shadow-lg shadow-orange-500/20'
+                      ? 'border-cyan-500/60 shadow-lg shadow-orange-500/20'
                       : rank <= 3
                       ? 'border-yellow-500/30 hover:border-yellow-500/50'
                       : 'border-gray-800 hover:border-gray-700'
@@ -187,7 +179,7 @@ export default function LeaderboardPage() {
                             {entry.display_name || entry.username}
                           </h3>
                           {isCurrentUser && (
-                            <span className="px-2 py-1 bg-orange-500/20 border border-orange-500/50 text-orange-400 text-xs font-medium rounded-full">
+                            <span className="px-2 py-1 bg-cyan-500/20 border border-cyan-500/50 text-cyan-400 text-xs font-medium rounded-full">
                               You
                             </span>
                           )}
@@ -210,7 +202,7 @@ export default function LeaderboardPage() {
                         </div>
 
                         <div className="text-center">
-                          <div className="text-sm text-orange-400">
+                          <div className="text-sm text-cyan-400">
                             {formatTime(entry.total_time_spent)}
                           </div>
                           <div className="text-xs text-gray-500">Time</div>
@@ -253,7 +245,7 @@ export default function LeaderboardPage() {
               <span>points per hint used</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-orange-400">-1</span>
+              <span className="text-cyan-400">-1</span>
               <span>point per minute spent</span>
             </div>
           </div>

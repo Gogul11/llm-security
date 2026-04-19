@@ -81,17 +81,8 @@ export default function OctoberRegisterPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#1e293b] text-white">
-      {/* Hero Section with October Theme */}
-      <div className="relative bg-gradient-to-b from-orange-950/40 via-orange-900/20 to-[#1e293b] border-b border-orange-500/30 overflow-hidden">
-        {/* Animated Halloween Background Elements */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-10 left-10 text-6xl opacity-10 animate-pulse">🎃</div>
-          <div className="absolute top-20 right-20 text-4xl opacity-10 animate-bounce" style={{ animationDuration: '3s' }}>🕷️</div>
-          <div className="absolute bottom-20 left-1/4 text-5xl opacity-10">👻</div>
-          <div className="absolute top-1/3 right-1/3 text-3xl opacity-10 animate-pulse" style={{ animationDelay: '1s' }}>🦇</div>
-        </div>
-
+    <main className="min-h-screen bg-[#0a0e14] text-white">
+      <div className="relative bg-gradient-to-b from-slate-950 via-slate-900/80 to-[#0a0e14] border-b border-cyan-500/20 overflow-hidden">
         <div className="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           {/* Back Link */}
           <Link
@@ -101,36 +92,34 @@ export default function OctoberRegisterPage() {
             ← Back to Challenge
           </Link>
 
-          {/* Awareness Month Badge */}
-          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-900/40 to-orange-800/40 border border-orange-400/60 rounded-full px-5 py-2.5 mb-6 shadow-lg shadow-orange-900/20">
-            <span className="text-lg">🎃</span>
-            <Shield className="w-4 h-4 text-orange-300" />
-            <span className="text-sm font-semibold text-orange-200">
-              Join the October Challenge
+          <div className="inline-flex items-center gap-2 bg-cyan-900/30 border border-cyan-400/40 rounded-full px-5 py-2.5 mb-6 shadow-lg shadow-cyan-900/20">
+            <Shield className="w-4 h-4 text-cyan-300" />
+            <span className="text-sm font-semibold text-cyan-200">
+              Join the Challenge
             </span>
           </div>
 
           <h1 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="bg-gradient-to-r from-orange-400 via-cyan-400 to-purple-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-cyan-300 via-cyan-400 to-blue-400 bg-clip-text text-transparent">
               Register for CTF
             </span>
           </h1>
 
           <p className="text-xl text-gray-300 mb-8">
-            Create your account to track progress, compete on the leaderboard, and earn your October certificate.
+            Create your account to track progress, compete on the leaderboard, and earn your completion certificate.
           </p>
         </div>
       </div>
 
       {/* Registration Form */}
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="bg-gradient-to-br from-gray-900 via-gray-900 to-orange-950/20 border-2 border-orange-900/40 rounded-xl p-8 shadow-2xl shadow-orange-900/20">
+        <div className="bg-gradient-to-br from-gray-900 via-gray-900 to-slate-900/40 border-2 border-cyan-900/40 rounded-xl p-8 shadow-2xl shadow-cyan-900/20">
           <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-orange-900/30 border border-orange-500/50 rounded-full mb-4">
-              <Trophy className="w-8 h-8 text-orange-400" />
+            <div className="inline-flex items-center justify-center w-16 h-16 bg-cyan-900/30 border border-cyan-500/50 rounded-full mb-4">
+              <Trophy className="w-8 h-8 text-cyan-400" />
             </div>
             <h2 className="text-2xl font-bold mb-2">Create Your Profile</h2>
-            <p className="text-gray-400">Join 1,234 challengers competing this October</p>
+            <p className="text-gray-400">Create a profile to save progress and compete on the leaderboard</p>
           </div>
 
           {error && (
@@ -160,7 +149,7 @@ export default function OctoberRegisterPage() {
                   maxLength={30}
                   pattern="[a-zA-Z0-9_]+"
                   placeholder="agent_hunter"
-                  className="w-full pl-10 pr-4 py-3 bg-gray-900/80 border-2 border-orange-900/40 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-orange-500/60 focus:shadow-[0_0_15px_rgba(251,146,60,0.2)] transition-all"
+                  className="w-full pl-10 pr-4 py-3 bg-gray-900/80 border-2 border-cyan-900/40 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500/60 focus:shadow-[0_0_15px_rgba(251,146,60,0.2)] transition-all"
                 />
               </div>
               <p className="mt-1 text-xs text-gray-500">Letters, numbers, and underscores only</p>
@@ -183,7 +172,7 @@ export default function OctoberRegisterPage() {
                   onChange={handleInputChange}
                   maxLength={50}
                   placeholder="Your Name"
-                  className="w-full pl-10 pr-4 py-3 bg-gray-900/80 border-2 border-orange-900/40 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-orange-500/60 focus:shadow-[0_0_15px_rgba(251,146,60,0.2)] transition-all"
+                  className="w-full pl-10 pr-4 py-3 bg-gray-900/80 border-2 border-cyan-900/40 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500/60 focus:shadow-[0_0_15px_rgba(251,146,60,0.2)] transition-all"
                 />
               </div>
               <p className="mt-1 text-xs text-gray-500">Shown on leaderboard (defaults to username)</p>
@@ -205,7 +194,7 @@ export default function OctoberRegisterPage() {
                   value={formData.email}
                   onChange={handleInputChange}
                   placeholder="your@email.com"
-                  className="w-full pl-10 pr-4 py-3 bg-gray-900/80 border-2 border-orange-900/40 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-orange-500/60 focus:shadow-[0_0_15px_rgba(251,146,60,0.2)] transition-all"
+                  className="w-full pl-10 pr-4 py-3 bg-gray-900/80 border-2 border-cyan-900/40 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500/60 focus:shadow-[0_0_15px_rgba(251,146,60,0.2)] transition-all"
                 />
               </div>
               <p className="mt-1 text-xs text-gray-500">For certificate delivery and updates</p>
@@ -215,7 +204,7 @@ export default function OctoberRegisterPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full px-6 py-4 bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-500 hover:to-orange-600 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg font-semibold transition-all shadow-lg shadow-orange-900/30 hover:shadow-orange-500/40 hover:scale-105 active:scale-95 flex items-center justify-center gap-2"
+              className="w-full px-6 py-4 bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-600 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg font-semibold transition-all shadow-lg shadow-cyan-900/20 hover:shadow-cyan-500/30 hover:scale-105 active:scale-95 flex items-center justify-center gap-2"
             >
               {isLoading ? (
                 <>
@@ -224,7 +213,7 @@ export default function OctoberRegisterPage() {
                 </>
               ) : (
                 <>
-                  🎯 Start Challenge
+                  Create Profile
                 </>
               )}
             </button>
@@ -237,7 +226,7 @@ export default function OctoberRegisterPage() {
               {[
                 '📊 Track your progress across all levels',
                 '🏆 Compete on the global leaderboard',
-                '🎓 Earn October certificate upon completion',
+                '🎓 Earn a completion certificate',
                 '⏱️ View your time and hint statistics'
               ].map((feature) => (
                 <div key={feature} className="flex items-center gap-3 text-sm text-gray-300">

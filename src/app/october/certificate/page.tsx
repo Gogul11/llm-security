@@ -107,7 +107,7 @@ export default function CertificatePage() {
   }
 
   const shareToLinkedIn = () => {
-    const text = `I just completed the October Agent Security Challenge and earned my AI Agent Security Professional certificate! 🎃🏆`
+    const text = `I completed the Agent Security Challenge and earned my AI Agent Security Professional certificate.`
     const url = encodeURIComponent(window.location.href)
     const linkedInUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${url}&title=${encodeURIComponent(text)}`
     window.open(linkedInUrl, '_blank')
@@ -115,15 +115,15 @@ export default function CertificatePage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#1e293b] text-white flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-orange-400" />
+      <main className="min-h-screen bg-[#0a0e14] text-white flex items-center justify-center">
+        <Loader2 className="w-8 h-8 animate-spin text-cyan-400" />
       </main>
     )
   }
 
   if (!user) {
     return (
-      <main className="min-h-screen bg-[#1e293b] text-white">
+      <main className="min-h-screen bg-[#0a0e14] text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <Link
             href="/october"
@@ -140,7 +140,7 @@ export default function CertificatePage() {
             </p>
             <Link
               href="/october/register"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-500 hover:to-orange-600 text-white font-semibold rounded-lg transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-600 text-white font-semibold rounded-lg transition-all"
             >
               Register Now →
             </Link>
@@ -151,7 +151,7 @@ export default function CertificatePage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#1e293b] text-white">
+    <main className="min-h-screen bg-[#0a0e14] text-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {/* Header */}
         <div className="mb-8">
@@ -164,7 +164,7 @@ export default function CertificatePage() {
           </Link>
 
           <h1 className="text-4xl font-bold mb-2">
-            <span className="bg-gradient-to-r from-orange-400 to-yellow-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent">
               Your Certificate
             </span>
           </h1>
@@ -193,7 +193,7 @@ export default function CertificatePage() {
               <button
                 onClick={downloadCertificate}
                 disabled={downloading}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-500 hover:to-orange-600 text-white font-semibold rounded-lg transition-all shadow-lg disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-600 text-white font-semibold rounded-lg transition-all shadow-lg disabled:opacity-50"
               >
                 {downloading ? (
                   <>
@@ -227,7 +227,7 @@ export default function CertificatePage() {
             <button
               onClick={generateCertificate}
               disabled={generating}
-              className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-500 hover:to-orange-600 text-white font-semibold rounded-lg transition-all shadow-lg disabled:opacity-50 text-lg"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-600 text-white font-semibold rounded-lg transition-all shadow-lg disabled:opacity-50 text-lg"
             >
               {generating ? (
                 <>
@@ -247,12 +247,12 @@ export default function CertificatePage() {
             <p className="text-gray-400 mb-4">
               Complete all 5 levels to earn your certificate.
             </p>
-            <div className="text-4xl font-bold text-orange-400 mb-8">
+            <div className="text-4xl font-bold text-cyan-400 mb-8">
               {completedLevels}/5 Levels Completed
             </div>
             <Link
               href="/october"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-500 hover:to-orange-600 text-white font-semibold rounded-lg transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-600 text-white font-semibold rounded-lg transition-all"
             >
               Continue Challenge →
             </Link>

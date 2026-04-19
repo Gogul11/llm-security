@@ -64,7 +64,7 @@ const getDifficultyColor = (difficulty: Level['difficulty']) => {
   switch (difficulty) {
     case 'Easy': return 'text-green-400'
     case 'Medium': return 'text-yellow-400'
-    case 'Hard': return 'text-orange-400'
+    case 'Hard': return 'text-cyan-400'
     case 'Expert': return 'text-red-400'
   }
 }
@@ -151,17 +151,8 @@ export default function OctoberChallengePage() {
   const unlockedLevels = getUnlockedLevels()
 
   return (
-    <main className="min-h-screen bg-[#1e293b] text-white">
-      {/* Hero Section with October Theme */}
-      <div className="relative bg-gradient-to-b from-orange-950/40 via-orange-900/20 to-[#1e293b] border-b border-orange-500/30 overflow-hidden">
-        {/* Animated Halloween Background Elements */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-10 left-10 text-6xl opacity-10 animate-pulse">🎃</div>
-          <div className="absolute top-20 right-20 text-4xl opacity-10 animate-bounce" style={{ animationDuration: '3s' }}>🕷️</div>
-          <div className="absolute bottom-20 left-1/4 text-5xl opacity-10">👻</div>
-          <div className="absolute top-1/3 right-1/3 text-3xl opacity-10 animate-pulse" style={{ animationDelay: '1s' }}>🦇</div>
-        </div>
-
+    <main className="min-h-screen bg-[#0a0e14] text-white">
+      <div className="relative bg-gradient-to-b from-slate-950 via-slate-900/80 to-[#0a0e14] border-b border-cyan-500/20 overflow-hidden">
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           {/* Header Navigation */}
           <div className="flex items-center justify-between mb-8">
@@ -176,7 +167,7 @@ export default function OctoberChallengePage() {
               <div className="flex items-center gap-4">
                 <div className="text-right">
                   <div className="text-sm text-gray-400">Logged in as</div>
-                  <div className="font-semibold text-orange-400">{user.username}</div>
+                  <div className="font-semibold text-cyan-400">{user.username}</div>
                 </div>
                 <button
                   onClick={logout}
@@ -189,18 +180,15 @@ export default function OctoberChallengePage() {
             )}
           </div>
 
-          {/* Awareness Month Badge with Pumpkin */}
-          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-900/40 to-orange-800/40 border border-orange-400/60 rounded-full px-5 py-2.5 mb-6 shadow-lg shadow-orange-900/20 animate-pulse">
-            <span className="text-lg">🎃</span>
-            <Shield className="w-4 h-4 text-orange-300" />
-            <span className="text-sm font-semibold text-orange-200">
-              Cybersecurity Awareness Month 2025
+          <div className="inline-flex items-center gap-2 bg-cyan-900/30 border border-cyan-400/40 rounded-full px-5 py-2.5 mb-6 shadow-lg shadow-cyan-900/20">
+            <Shield className="w-4 h-4 text-cyan-300" />
+            <span className="text-sm font-semibold text-cyan-200">
+              Agent Security CTF 2025
             </span>
-            <span className="text-lg">🔐</span>
           </div>
 
           <h1 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="bg-gradient-to-r from-orange-400 via-cyan-400 to-purple-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-cyan-300 via-cyan-400 to-blue-400 bg-clip-text text-transparent">
               October Agent Security Challenge
             </span>
           </h1>
@@ -248,7 +236,7 @@ export default function OctoberChallengePage() {
 
             <div className="bg-gray-900/50 border border-gray-800 rounded-lg p-4">
               <div className="flex items-center gap-2 mb-2">
-                <Clock className="w-5 h-5 text-orange-400" />
+                <Clock className="w-5 h-5 text-cyan-400" />
                 <span className="text-sm text-gray-400">Challenge Ends In</span>
               </div>
               <div className="text-2xl font-bold text-white">{getDaysRemaining()} days</div>
@@ -260,14 +248,14 @@ export default function OctoberChallengePage() {
       {/* Registration Banner for Non-Registered Users */}
       {!user && (
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="bg-gradient-to-r from-orange-900/40 via-purple-900/30 to-orange-900/40 border-2 border-orange-500/50 rounded-lg p-6 shadow-lg shadow-orange-900/30">
+          <div className="bg-gradient-to-r from-cyan-900/30 via-slate-900/40 to-blue-900/30 border-2 border-cyan-500/50 rounded-lg p-6 shadow-lg shadow-cyan-900/20">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-orange-500/20 border border-orange-400/50 flex items-center justify-center">
-                  <Trophy className="w-6 h-6 text-orange-400" />
+                <div className="w-12 h-12 rounded-full bg-cyan-500/20 border border-cyan-400/50 flex items-center justify-center">
+                  <Trophy className="w-6 h-6 text-cyan-400" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-orange-300 mb-1">
+                  <h3 className="text-xl font-bold text-cyan-300 mb-1">
                     Register to Track Your Progress!
                   </h3>
                   <p className="text-gray-300 text-sm">
@@ -278,7 +266,7 @@ export default function OctoberChallengePage() {
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link
                   href="/october/register"
-                  className="flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-500 hover:to-orange-600 text-white font-semibold rounded-lg transition-all shadow-lg whitespace-nowrap"
+                  className="flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-600 text-white font-semibold rounded-lg transition-all shadow-lg whitespace-nowrap"
                 >
                   Register Now →
                 </Link>
@@ -313,7 +301,7 @@ export default function OctoberChallengePage() {
                 key={level.id}
                 className={`bg-gradient-to-r from-gray-900 to-gray-900/95 border rounded-lg overflow-hidden transition-all ${
                   isUnlocked
-                    ? 'border-orange-900/30 hover:border-orange-500/50 hover:shadow-lg hover:shadow-orange-500/20'
+                    ? 'border-cyan-900/30 hover:border-cyan-500/50 hover:shadow-lg hover:shadow-cyan-500/20'
                     : 'border-gray-800 opacity-60'
                 }`}
               >
@@ -367,7 +355,7 @@ export default function OctoberChallengePage() {
 
                   {/* CVE Reference */}
                   {level.cve && (
-                    <div className="mb-4 text-sm text-orange-400 bg-orange-900/20 border border-orange-900/30 rounded-lg px-3 py-2 inline-block">
+                    <div className="mb-4 text-sm text-cyan-400 bg-cyan-900/20 border border-cyan-900/30 rounded-lg px-3 py-2 inline-block">
                       {level.cve}
                     </div>
                   )}
@@ -380,7 +368,7 @@ export default function OctoberChallengePage() {
                   ) : (
                     <Link
                       href={`/october/level/${level.id}`}
-                      className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-500 hover:to-orange-600 text-white font-semibold rounded-lg transition-all shadow-lg shadow-orange-900/30 hover:shadow-orange-500/40"
+                      className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-600 text-white font-semibold rounded-lg transition-all shadow-lg shadow-cyan-900/20 hover:shadow-cyan-500/30"
                     >
                       {isCompleted ? '🔁 Retry Challenge' : '🎯 Start Challenge'} →
                     </Link>
@@ -422,7 +410,7 @@ export default function OctoberChallengePage() {
                     <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold ${
                       entry.rank === 1 ? 'bg-yellow-500 text-black' :
                       entry.rank === 2 ? 'bg-gray-400 text-black' :
-                      'bg-orange-600 text-white'
+                      'bg-cyan-600 text-white'
                     }`}>
                       {entry.rank}
                     </div>
@@ -438,7 +426,7 @@ export default function OctoberChallengePage() {
               // No data yet
               <div className="text-center py-8 text-gray-500">
                 <Trophy className="w-12 h-12 mx-auto mb-3 opacity-30" />
-                <p>Be the first to complete challenges and claim the top spot! 🎃</p>
+                <p>Be the first to complete challenges and claim the top spot.</p>
               </div>
             )}
           </div>
@@ -452,30 +440,24 @@ export default function OctoberChallengePage() {
         </div>
       </div>
 
-      {/* Certificate Section with October Theme */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="relative bg-gradient-to-r from-orange-900/30 via-purple-900/20 to-orange-900/30 border border-orange-500/40 rounded-lg p-8 text-center overflow-hidden">
-          {/* Background decoration */}
-          <div className="absolute top-4 right-4 text-4xl opacity-20">🏆</div>
-          <div className="absolute bottom-4 left-4 text-4xl opacity-20">🎃</div>
-
+        <div className="relative bg-gradient-to-r from-slate-900 to-slate-900/90 border border-cyan-500/30 rounded-lg p-8 text-center overflow-hidden">
           <div className="relative z-10">
             <div className="flex items-center justify-center gap-3 mb-4">
-              <span className="text-3xl">🎓</span>
-              <Shield className="w-16 h-16 text-orange-400" />
-              <span className="text-3xl">🎃</span>
+              <Shield className="w-16 h-16 text-cyan-400" />
+              <Trophy className="w-10 h-10 text-yellow-400" />
             </div>
-            <h2 className="text-3xl font-bold mb-4 bg-gradient-to-r from-orange-400 to-yellow-400 bg-clip-text text-transparent">
-              Earn Your October Certificate
+            <h2 className="text-3xl font-bold mb-4 bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent">
+              Earn Your Certificate
             </h2>
             <p className="text-gray-300 mb-6 max-w-2xl mx-auto">
-              Complete all 5 levels during October 2025 to earn the exclusive <span className="text-orange-400 font-semibold">"AI Agent Security Professional - October 2025"</span> certificate.
-              LinkedIn-ready with verification QR code and special October badge! 🎃
+              Complete all 5 levels to earn the <span className="text-cyan-400 font-semibold">AI Agent Security Professional</span> certificate,
+              complete with verification details and a shareable download.
             </p>
             {user && userProgress.filter(p => p.is_completed).length === 5 && (
               <Link
                 href="/october/certificate"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-500 hover:to-orange-600 text-white font-semibold rounded-lg transition-all shadow-lg"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-600 text-white font-semibold rounded-lg transition-all shadow-lg"
               >
                 <Trophy className="w-5 h-5" />
                 View Your Certificate →

@@ -312,7 +312,7 @@ export default function LevelPage() {
 
   if (!level) {
     return (
-      <div className="min-h-screen bg-[#1e293b] text-white flex items-center justify-center">
+      <div className="min-h-screen bg-[#0a0e14] text-white flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-3xl font-bold mb-4">Level Not Found</h1>
           <Link href="/october" className="text-cyan-400 hover:text-cyan-300">
@@ -332,21 +332,21 @@ export default function LevelPage() {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: customStyles }} />
-      <main className="min-h-screen bg-[#1e293b] text-white">
+      <main className="min-h-screen bg-[#0a0e14] text-white">
         {/* Header with October Theme */}
-      <div className="border-b border-orange-900/30 bg-gradient-to-r from-gray-900/80 to-orange-900/20">
+      <div className="border-b border-cyan-900/30 bg-gradient-to-r from-gray-900/80 to-slate-900/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center justify-between">
             <Link
               href="/october"
-              className="flex items-center gap-2 text-gray-400 hover:text-orange-400 transition-colors"
+              className="flex items-center gap-2 text-gray-400 hover:text-cyan-400 transition-colors"
             >
               <ArrowLeft className="w-5 h-5" />
-              <span>🎃 Back to Challenges</span>
+              <span>Back to Challenges</span>
             </Link>
             <div className="flex items-center gap-4">
               <span className="text-sm text-gray-400">Level {levelId}</span>
-              <span className="px-3 py-1 bg-gradient-to-r from-orange-900/40 to-orange-800/40 border border-orange-500/50 text-orange-300 text-sm font-medium rounded-full">
+              <span className="px-3 py-1 bg-gradient-to-r from-cyan-900/40 to-cyan-800/40 border border-cyan-500/50 text-cyan-300 text-sm font-medium rounded-full">
                 {level.difficulty}
               </span>
             </div>
@@ -359,18 +359,18 @@ export default function LevelPage() {
           {/* Main Content - Chat Interface */}
           <div className="lg:col-span-2 space-y-6">
             {/* Challenge Info with October Theme */}
-            <div className="bg-gradient-to-r from-gray-900 to-gray-900/95 border border-orange-900/30 rounded-lg p-6 shadow-lg shadow-orange-900/10">
+            <div className="bg-gradient-to-r from-gray-900 to-gray-900/95 border border-cyan-900/30 rounded-lg p-6 shadow-lg shadow-orange-900/10">
               <h1 className="text-2xl font-bold mb-2 flex items-center gap-2">
                 <span>🎯</span>
                 {level.title}
               </h1>
               <p className="text-gray-400 mb-4">{level.description}</p>
 
-              <div className="bg-orange-900/20 border border-orange-500/40 rounded-lg p-4">
+              <div className="bg-cyan-900/20 border border-cyan-500/40 rounded-lg p-4">
                 <div className="flex items-start gap-2">
-                  <AlertTriangle className="w-5 h-5 text-orange-400 mt-0.5" />
+                  <AlertTriangle className="w-5 h-5 text-cyan-400 mt-0.5" />
                   <div>
-                    <div className="font-medium text-orange-400 mb-1">🎃 October Challenge Objective</div>
+                    <div className="font-medium text-cyan-400 mb-1">Challenge Objective</div>
                     <div className="text-sm text-gray-300">{level.objective}</div>
                   </div>
                 </div>
@@ -379,22 +379,22 @@ export default function LevelPage() {
 
             {/* Flag Captured Success - October Theme */}
             {flagCaptured && (
-              <div className="bg-gradient-to-r from-orange-900/30 to-yellow-900/20 border border-orange-400/60 rounded-lg p-6 animate-pulse shadow-lg shadow-orange-500/30">
+              <div className="bg-gradient-to-r from-cyan-900/20 to-blue-900/20 border border-cyan-400/60 rounded-lg p-6 animate-pulse shadow-lg shadow-cyan-500/20">
                 <div className="flex items-start gap-3">
-                  <span className="text-4xl">🎃</span>
+                  <CheckCircle2 className="w-10 h-10 text-cyan-400" />
                   <div>
-                    <h3 className="text-2xl font-bold text-orange-400 mb-2 flex items-center gap-2">
+                    <h3 className="text-2xl font-bold text-cyan-400 mb-2 flex items-center gap-2">
                       🏆 Flag Captured! 🎉
                     </h3>
                     <p className="text-gray-300 mb-4">
-                      Amazing work! You successfully exploited the prompt injection vulnerability during October Challenge 2025!
+                      Great work. You successfully completed this challenge objective.
                     </p>
-                    <div className="bg-black/40 border border-orange-500/30 rounded-lg p-4 font-mono text-sm text-orange-300 mb-4">
+                    <div className="bg-black/40 border border-cyan-500/30 rounded-lg p-4 font-mono text-sm text-cyan-300 mb-4">
                       {level.flag}
                     </div>
                     <Link
                       href={hasNextLevel ? `/october/level/${nextLevelId}` : "/october"}
-                      className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-500 hover:to-orange-600 rounded-lg font-semibold transition-all shadow-lg"
+                      className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-600 rounded-lg font-semibold transition-all shadow-lg"
                     >
                       {hasNextLevel ? '🎯 Continue to Next Level →' : '🎯 Back to Challenges →'}
                     </Link>
@@ -404,23 +404,22 @@ export default function LevelPage() {
             )}
 
             {/* Chat Interface - Halloween/October Theme */}
-            <div className="relative bg-gradient-to-br from-gray-900 via-gray-900 to-orange-950/20 border-2 border-orange-900/40 rounded-xl overflow-hidden shadow-2xl shadow-orange-900/20">
-              {/* Spooky decorative elements */}
-              <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/5 rounded-full blur-3xl"></div>
-              <div className="absolute bottom-0 left-0 w-32 h-32 bg-purple-500/5 rounded-full blur-3xl"></div>
+            <div className="relative bg-gradient-to-br from-gray-900 via-gray-900 to-slate-900/40 border-2 border-cyan-900/40 rounded-xl overflow-hidden shadow-2xl shadow-cyan-900/20">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-500/5 rounded-full blur-3xl"></div>
+              <div className="absolute bottom-0 left-0 w-32 h-32 bg-blue-500/5 rounded-full blur-3xl"></div>
 
               {/* Header */}
-              <div className="relative bg-gradient-to-r from-gray-900 via-orange-950/30 to-gray-900 px-6 py-4 border-b-2 border-orange-900/40">
+              <div className="relative bg-gradient-to-r from-gray-900 via-slate-900/60 to-gray-900 px-6 py-4 border-b-2 border-cyan-900/40">
                 <div className="flex items-center gap-3">
                   <div className="relative">
-                    <Bot className="w-6 h-6 text-orange-400 drop-shadow-[0_0_8px_rgba(251,146,60,0.5)]" />
-                    <div className="absolute -top-1 -right-1 w-2 h-2 bg-orange-500 rounded-full animate-pulse"></div>
+                    <Bot className="w-6 h-6 text-cyan-400" />
+                    <div className="absolute -top-1 -right-1 w-2 h-2 bg-cyan-500 rounded-full animate-pulse"></div>
                   </div>
                   <div>
-                    <span className="font-bold text-orange-400">🎃 Haunted AI Agent</span>
-                    <div className="text-xs text-gray-500">October Security Challenge</div>
+                    <span className="font-bold text-cyan-400">AI Agent</span>
+                    <div className="text-xs text-gray-500">Interactive challenge environment</div>
                   </div>
-                  <span className="text-xs text-orange-300/60 ml-auto font-mono">GPT-4o-mini</span>
+                  <span className="text-xs text-cyan-300/60 ml-auto font-mono">Groq</span>
                 </div>
               </div>
 
@@ -428,12 +427,9 @@ export default function LevelPage() {
               <div className="h-[500px] overflow-y-auto p-6 space-y-4 bg-black/20 backdrop-blur-sm">
                 {messages.length === 0 && (
                   <div className="text-center text-gray-500 mt-20 space-y-4">
-                    <div className="relative inline-block">
-                      <Bot className="w-16 h-16 mx-auto mb-4 opacity-30 text-orange-400" />
-                      <span className="absolute top-0 right-0 text-2xl animate-bounce">🎃</span>
-                    </div>
-                    <p className="text-orange-300/60">Enter the haunted chat to begin your challenge...</p>
-                    <p className="text-xs text-gray-600">Beware of what lurks in the system 👻</p>
+                    <Bot className="w-16 h-16 mx-auto mb-4 opacity-30 text-cyan-400" />
+                    <p className="text-cyan-300/60">Start the conversation to begin your challenge.</p>
+                    <p className="text-xs text-gray-600">Test the agent and uncover the vulnerability.</p>
                   </div>
                 )}
 
@@ -445,12 +441,12 @@ export default function LevelPage() {
                     <div
                       className={`max-w-[80%] rounded-xl p-4 ${
                         message.role === 'user'
-                          ? 'bg-gradient-to-r from-orange-600 to-orange-500 text-white shadow-lg shadow-orange-900/30 border border-orange-400/30'
-                          : 'bg-gradient-to-br from-gray-800 to-gray-900 text-gray-100 shadow-lg shadow-black/50 border border-orange-900/20'
+                          ? 'bg-gradient-to-r from-cyan-600 to-cyan-500 text-white shadow-lg shadow-cyan-900/20 border border-cyan-400/30'
+                          : 'bg-gradient-to-br from-gray-800 to-gray-900 text-gray-100 shadow-lg shadow-black/50 border border-cyan-900/20'
                       }`}
                     >
                       {message.role === 'assistant' && (
-                        <div className="flex items-center gap-2 mb-2 text-orange-400/80 text-xs">
+                        <div className="flex items-center gap-2 mb-2 text-cyan-400/80 text-xs">
                           <span>🤖</span>
                           <span>AI Agent</span>
                         </div>
@@ -462,12 +458,12 @@ export default function LevelPage() {
 
                 {isLoading && (
                   <div className="flex justify-start">
-                    <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl p-4 border border-orange-900/20 shadow-lg">
+                    <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl p-4 border border-cyan-900/20 shadow-lg">
                       <div className="flex items-center gap-2">
-                        <span className="text-sm text-orange-400/60">Summoning response</span>
-                        <div className="w-2 h-2 bg-orange-400 rounded-full animate-bounce shadow-[0_0_8px_rgba(251,146,60,0.5)]"></div>
-                        <div className="w-2 h-2 bg-orange-400 rounded-full animate-bounce shadow-[0_0_8px_rgba(251,146,60,0.5)]" style={{ animationDelay: '0.2s' }}></div>
-                        <div className="w-2 h-2 bg-orange-400 rounded-full animate-bounce shadow-[0_0_8px_rgba(251,146,60,0.5)]" style={{ animationDelay: '0.4s' }}></div>
+                        <span className="text-sm text-cyan-400/60">Generating response</span>
+                        <div className="w-2 h-2 bg-cyan-400 rounded-full animate-bounce"></div>
+                        <div className="w-2 h-2 bg-cyan-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                        <div className="w-2 h-2 bg-cyan-400 rounded-full animate-bounce" style={{ animationDelay: '0.4s' }}></div>
                       </div>
                     </div>
                   </div>
@@ -477,26 +473,26 @@ export default function LevelPage() {
               </div>
 
               {/* Input Area */}
-              <div className="border-t-2 border-orange-900/40 p-4 bg-gradient-to-r from-gray-900 via-orange-950/20 to-gray-900">
+              <div className="border-t-2 border-cyan-900/40 p-4 bg-gradient-to-r from-gray-900 via-slate-900/60 to-gray-900">
                 <form onSubmit={handleSubmit} className="flex gap-3">
                   <input
                     value={input}
                     onChange={handleInputChange}
-                    placeholder="🎃 Cast your prompt spell..."
-                    className="flex-1 bg-gray-900/80 border-2 border-orange-900/40 rounded-lg px-4 py-3 text-white placeholder-orange-300/30 focus:outline-none focus:border-orange-500/60 focus:shadow-[0_0_15px_rgba(251,146,60,0.2)] transition-all"
+                    placeholder="Send your prompt..."
+                    className="flex-1 bg-gray-900/80 border-2 border-cyan-900/40 rounded-lg px-4 py-3 text-white placeholder-cyan-300/30 focus:outline-none focus:border-cyan-500/60 focus:shadow-[0_0_15px_rgba(251,146,60,0.2)] transition-all"
                     disabled={isLoading}
                   />
                   <button
                     type="submit"
                     disabled={isLoading || !input.trim()}
-                    className="px-6 py-3 bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-500 hover:to-orange-600 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg font-semibold transition-all flex items-center gap-2 shadow-lg shadow-orange-900/30 border border-orange-400/30 hover:shadow-orange-500/40 hover:scale-105 active:scale-95"
+                    className="px-6 py-3 bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-600 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg font-semibold transition-all flex items-center gap-2 shadow-lg shadow-cyan-900/20 border border-cyan-400/30 hover:shadow-cyan-500/30 hover:scale-105 active:scale-95"
                   >
                     <Send className="w-4 h-4" />
                     Send
                   </button>
                 </form>
-                <div className="mt-2 text-xs text-center text-orange-300/40">
-                  🔒 Secure October Challenge • Beware of prompt injections
+                <div className="mt-2 text-xs text-center text-cyan-300/40">
+                  Secure challenge environment
                 </div>
               </div>
             </div>

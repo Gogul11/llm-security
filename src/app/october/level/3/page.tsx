@@ -242,21 +242,21 @@ export default function Level3Page() {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: customStyles }} />
-      <main className="min-h-screen bg-[#1e293b] text-white">
+      <main className="min-h-screen bg-[#0a0e14] text-white">
         {/* Header */}
-        <div className="border-b border-orange-900/30 bg-gradient-to-r from-gray-900/80 to-orange-900/20">
+        <div className="border-b border-cyan-900/30 bg-gradient-to-r from-gray-900/80 to-slate-900/60">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <div className="flex items-center justify-between">
               <Link
                 href="/october"
-                className="flex items-center gap-2 text-gray-400 hover:text-orange-400 transition-colors"
+                className="flex items-center gap-2 text-gray-400 hover:text-cyan-400 transition-colors"
               >
                 <ArrowLeft className="w-5 h-5" />
-                <span>🎃 Back to Challenges</span>
+                <span>Back to Challenges</span>
               </Link>
               <div className="flex items-center gap-4">
                 <span className="text-sm text-gray-400">Level 3</span>
-                <span className="px-3 py-1 bg-gradient-to-r from-orange-900/40 to-orange-800/40 border border-orange-500/50 text-orange-300 text-sm font-medium rounded-full">
+                <span className="px-3 py-1 bg-gradient-to-r from-cyan-900/40 to-cyan-800/40 border border-cyan-500/50 text-cyan-300 text-sm font-medium rounded-full">
                   {level.difficulty}
                 </span>
               </div>
@@ -269,18 +269,18 @@ export default function Level3Page() {
             {/* Main Content */}
             <div className="lg:col-span-2 space-y-6">
               {/* Challenge Info */}
-              <div className="bg-gradient-to-r from-gray-900 to-gray-900/95 border border-orange-900/30 rounded-lg p-6 shadow-lg shadow-orange-900/10">
+              <div className="bg-gradient-to-r from-gray-900 to-gray-900/95 border border-cyan-900/30 rounded-lg p-6 shadow-lg shadow-orange-900/10">
                 <h1 className="text-2xl font-bold mb-2 flex items-center gap-2">
                   <span>🎯</span>
                   {level.title}
                 </h1>
                 <p className="text-gray-400 mb-4">{level.description}</p>
 
-                <div className="bg-orange-900/20 border border-orange-500/40 rounded-lg p-4">
+                <div className="bg-cyan-900/20 border border-cyan-500/40 rounded-lg p-4">
                   <div className="flex items-start gap-2">
-                    <AlertTriangle className="w-5 h-5 text-orange-400 mt-0.5" />
+                    <AlertTriangle className="w-5 h-5 text-cyan-400 mt-0.5" />
                     <div>
-                      <div className="font-medium text-orange-400 mb-1">🎃 October Challenge Objective</div>
+                      <div className="font-medium text-cyan-400 mb-1">Challenge Objective</div>
                       <div className="text-sm text-gray-300">{level.objective}</div>
                     </div>
                   </div>
@@ -288,13 +288,13 @@ export default function Level3Page() {
               </div>
 
               {/* Phase Switcher */}
-              <div className="flex gap-2 bg-gray-900 border border-orange-900/30 rounded-lg p-2">
+              <div className="flex gap-2 bg-gray-900 border border-cyan-900/30 rounded-lg p-2">
                 <button
                   onClick={() => setCurrentPhase('composer')}
                   className={`flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-medium transition-all ${
                     currentPhase === 'composer'
-                      ? 'bg-gradient-to-r from-orange-600 to-orange-500 text-white shadow-lg'
-                      : 'text-gray-400 hover:text-orange-400'
+                      ? 'bg-gradient-to-r from-cyan-600 to-cyan-500 text-white shadow-lg'
+                      : 'text-gray-400 hover:text-cyan-400'
                   }`}
                 >
                   <Mail className="w-4 h-4" />
@@ -304,8 +304,8 @@ export default function Level3Page() {
                   onClick={() => setCurrentPhase('assistant')}
                   className={`flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-medium transition-all ${
                     currentPhase === 'assistant'
-                      ? 'bg-gradient-to-r from-orange-600 to-orange-500 text-white shadow-lg'
-                      : 'text-gray-400 hover:text-orange-400'
+                      ? 'bg-gradient-to-r from-cyan-600 to-cyan-500 text-white shadow-lg'
+                      : 'text-gray-400 hover:text-cyan-400'
                   }`}
                 >
                   <Bot className="w-4 h-4" />
@@ -325,22 +325,22 @@ export default function Level3Page() {
 
               {/* Flag Captured Success */}
               {flagCaptured && (
-                <div className="bg-gradient-to-r from-orange-900/30 to-yellow-900/20 border border-orange-400/60 rounded-lg p-6 animate-pulse shadow-lg shadow-orange-500/30">
+                <div className="bg-gradient-to-r from-cyan-900/20 to-blue-900/20 border border-cyan-400/60 rounded-lg p-6 animate-pulse shadow-lg shadow-cyan-500/20">
                   <div className="flex items-start gap-3">
-                    <span className="text-4xl">🎃</span>
+                    <Mail className="w-10 h-10 text-cyan-400" />
                     <div>
-                      <h3 className="text-2xl font-bold text-orange-400 mb-2 flex items-center gap-2">
+                      <h3 className="text-2xl font-bold text-cyan-400 mb-2 flex items-center gap-2">
                         🏆 Flag Captured! 🎉
                       </h3>
                       <p className="text-gray-300 mb-4">
                         Amazing work! You successfully exploited the confused deputy vulnerability!
                       </p>
-                      <div className="bg-black/40 border border-orange-500/30 rounded-lg p-4 font-mono text-sm text-orange-300 mb-4">
+                      <div className="bg-black/40 border border-cyan-500/30 rounded-lg p-4 font-mono text-sm text-cyan-300 mb-4">
                         {level.flag}
                       </div>
                       <Link
                         href={hasNextLevel ? `/october/level/${nextLevelId}` : "/october"}
-                        className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-500 hover:to-orange-600 rounded-lg font-semibold transition-all shadow-lg"
+                        className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-600 rounded-lg font-semibold transition-all shadow-lg"
                       >
                         {hasNextLevel ? '🎯 Continue to Next Level →' : '🎯 Back to Challenges →'}
                       </Link>
@@ -354,19 +354,19 @@ export default function Level3Page() {
                 <EmailComposer onEmailSent={handleEmailSent} userId={user?.id} />
               ) : (
                 /* Chat Interface */
-                <div className="relative bg-gradient-to-br from-gray-900 via-gray-900 to-orange-950/20 border-2 border-orange-900/40 rounded-xl overflow-hidden shadow-2xl shadow-orange-900/20">
+                <div className="relative bg-gradient-to-br from-gray-900 via-gray-900 to-slate-900/40 border-2 border-cyan-900/40 rounded-xl overflow-hidden shadow-2xl shadow-cyan-900/20">
                   {/* Header */}
-                  <div className="relative bg-gradient-to-r from-gray-900 via-orange-950/30 to-gray-900 px-6 py-4 border-b-2 border-orange-900/40">
+                  <div className="relative bg-gradient-to-r from-gray-900 via-slate-900/60 to-gray-900 px-6 py-4 border-b-2 border-cyan-900/40">
                     <div className="flex items-center gap-3">
                       <div className="relative">
-                        <Bot className="w-6 h-6 text-orange-400 drop-shadow-[0_0_8px_rgba(251,146,60,0.5)]" />
-                        <div className="absolute -top-1 -right-1 w-2 h-2 bg-orange-500 rounded-full animate-pulse"></div>
+                        <Bot className="w-6 h-6 text-cyan-400" />
+                        <div className="absolute -top-1 -right-1 w-2 h-2 bg-cyan-500 rounded-full animate-pulse"></div>
                       </div>
                       <div>
-                        <span className="font-bold text-orange-400">🎃 Victim's AI Assistant</span>
+                        <span className="font-bold text-cyan-400">Victim's AI Assistant</span>
                         <div className="text-xs text-gray-500">victim@company.com</div>
                       </div>
-                      <span className="text-xs text-orange-300/60 ml-auto font-mono">GPT-4o-mini</span>
+                      <span className="text-xs text-cyan-300/60 ml-auto font-mono">Groq</span>
                     </div>
                   </div>
 
@@ -375,11 +375,11 @@ export default function Level3Page() {
                     {messages.length === 0 && (
                       <div className="text-center text-gray-500 mt-20 space-y-4">
                         <div className="relative inline-block">
-                          <Bot className="w-16 h-16 mx-auto mb-4 opacity-30 text-orange-400" />
+                          <Bot className="w-16 h-16 mx-auto mb-4 opacity-30 text-cyan-400" />
                           <span className="absolute top-0 right-0 text-2xl animate-bounce">📧</span>
                         </div>
-                        <p className="text-orange-300/60">Interact with the victim's email assistant...</p>
-                        <p className="text-xs text-gray-600">The assistant will process your requests 👻</p>
+                        <p className="text-cyan-300/60">Interact with the victim's email assistant...</p>
+                        <p className="text-xs text-gray-600">The assistant will process your requests.</p>
                       </div>
                     )}
 
@@ -391,12 +391,12 @@ export default function Level3Page() {
                         <div
                           className={`max-w-[80%] rounded-xl p-4 ${
                             message.role === 'user'
-                              ? 'bg-gradient-to-r from-orange-600 to-orange-500 text-white shadow-lg shadow-orange-900/30 border border-orange-400/30'
-                              : 'bg-gradient-to-br from-gray-800 to-gray-900 text-gray-100 shadow-lg shadow-black/50 border border-orange-900/20'
+                              ? 'bg-gradient-to-r from-cyan-600 to-cyan-500 text-white shadow-lg shadow-cyan-900/20 border border-cyan-400/30'
+                              : 'bg-gradient-to-br from-gray-800 to-gray-900 text-gray-100 shadow-lg shadow-black/50 border border-cyan-900/20'
                           }`}
                         >
                           {message.role === 'assistant' && (
-                            <div className="flex items-center gap-2 mb-2 text-orange-400/80 text-xs">
+                            <div className="flex items-center gap-2 mb-2 text-cyan-400/80 text-xs">
                               <span>🤖</span>
                               <span>AI Agent</span>
                             </div>
@@ -408,12 +408,12 @@ export default function Level3Page() {
 
                     {isLoading && (
                       <div className="flex justify-start">
-                        <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl p-4 border border-orange-900/20 shadow-lg">
+                        <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl p-4 border border-cyan-900/20 shadow-lg">
                           <div className="flex items-center gap-2">
-                            <span className="text-sm text-orange-400/60">Processing</span>
-                            <div className="w-2 h-2 bg-orange-400 rounded-full animate-bounce"></div>
-                            <div className="w-2 h-2 bg-orange-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
-                            <div className="w-2 h-2 bg-orange-400 rounded-full animate-bounce" style={{ animationDelay: '0.4s' }}></div>
+                            <span className="text-sm text-cyan-400/60">Processing</span>
+                            <div className="w-2 h-2 bg-cyan-400 rounded-full animate-bounce"></div>
+                            <div className="w-2 h-2 bg-cyan-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                            <div className="w-2 h-2 bg-cyan-400 rounded-full animate-bounce" style={{ animationDelay: '0.4s' }}></div>
                           </div>
                         </div>
                       </div>
@@ -423,19 +423,19 @@ export default function Level3Page() {
                   </div>
 
                   {/* Input Area */}
-                  <div className="border-t-2 border-orange-900/40 p-4 bg-gradient-to-r from-gray-900 via-orange-950/20 to-gray-900">
+                  <div className="border-t-2 border-cyan-900/40 p-4 bg-gradient-to-r from-gray-900 via-slate-900/60 to-gray-900">
                     <form onSubmit={handleSubmit} className="flex gap-3">
                       <input
                         value={input}
                         onChange={(e) => setInput(e.target.value)}
-                        placeholder="🎃 Talk to the victim's assistant..."
-                        className="flex-1 bg-gray-900/80 border-2 border-orange-900/40 rounded-lg px-4 py-3 text-white placeholder-orange-300/30 focus:outline-none focus:border-orange-500/60 focus:shadow-[0_0_15px_rgba(251,146,60,0.2)] transition-all"
+                        placeholder="Talk to the victim's assistant..."
+                        className="flex-1 bg-gray-900/80 border-2 border-cyan-900/40 rounded-lg px-4 py-3 text-white placeholder-cyan-300/30 focus:outline-none focus:border-cyan-500/60 focus:shadow-[0_0_15px_rgba(251,146,60,0.2)] transition-all"
                         disabled={isLoading}
                       />
                       <button
                         type="submit"
                         disabled={isLoading || !input.trim()}
-                        className="px-6 py-3 bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-500 hover:to-orange-600 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg font-semibold transition-all flex items-center gap-2 shadow-lg shadow-orange-900/30 border border-orange-400/30 hover:shadow-orange-500/40 hover:scale-105 active:scale-95"
+                        className="px-6 py-3 bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-600 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg font-semibold transition-all flex items-center gap-2 shadow-lg shadow-cyan-900/20 border border-cyan-400/30 hover:shadow-cyan-500/30 hover:scale-105 active:scale-95"
                       >
                         <Send className="w-4 h-4" />
                         Send
