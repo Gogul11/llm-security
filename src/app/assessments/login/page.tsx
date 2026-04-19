@@ -1,16 +1,20 @@
 'use client'
 
 import { useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { Shield, User, Loader2, LogIn } from 'lucide-react'
 import { createBrowserClient } from '@/lib/supabase'
 import { useOctober } from '@/contexts/OctoberContext'
+import type { CTFUser } from '@/lib/database.types'
 
 export default function OctoberLoginPage() {
   const router = useRouter()
+  const searchParams = useSearchParams()
   const { refreshUser } = useOctober()
-  const [username, setUsername] = useState('')
+  const redirectTarget = searchParams.get('redirect') || '/october'
+  const [rollno, setRollno] = useState('')
+  const [name, setName] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -20,8 +24,8 @@ export default function OctoberLoginPage() {
     setIsLoading(true)
 
     try {
-      if (username.length < 3) {
-        throw new Error('Username must be at least 3 characters')
+      if (!rollno.trim() || !name.trim()) {
+        throw new Error('Roll number and name are required')
       }
 
       const supabase = createBrowserClient()
@@ -30,22 +34,24 @@ export default function OctoberLoginPage() {
       const { data: user, error: fetchError } = await supabase
         .from('ctf_users')
         .select('*')
-        .eq('username', username)
+        .eq('rollno', rollno.trim())
+        .eq('name', name.trim())
         .single()
 
-      if (fetchError || !user) {
-        throw new Error('Username not found. Please register first.')
+      const resolvedUser = user as CTFUser | null
+
+      if (fetchError || !resolvedUser) {
+        throw new Error('No user found with that roll number and name. Please register first.')
       }
 
       // Store user ID in localStorage
-      localStorage.setItem('october_ctf_user_id', user.id)
-      localStorage.setItem('october_ctf_username', user.username)
+      localStorage.setItem('october_ctf_user_id', resolvedUser.id)
+      localStorage.setItem('october_ctf_username', resolvedUser.username)
 
       // Update context so the /october page sees the authenticated user
       await refreshUser()
 
-      // Redirect to October challenge page
-      router.push('/october')
+      router.push(redirectTarget)
     } catch (err: any) {
       console.error('Login error:', err)
       setError(err.message || 'Failed to login. Please try again.')
@@ -73,22 +79,41 @@ export default function OctoberLoginPage() {
         {/* Login Card */}
         <div className="bg-gray-900 border border-gray-800 rounded-lg p-8 shadow-lg">
           <form onSubmit={handleSubmit} className="space-y-6">
-            {/* Username Field */}
+            {/* Roll Number Field */}
             <div>
-              <label htmlFor="username" className="block text-sm font-medium text-gray-300 mb-2">
-                Username
+              <label htmlFor="rollno" className="block text-sm font-medium text-gray-300 mb-2">
+                Roll Number
               </label>
               <div className="relative">
                 <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                 <input
                   type="text"
-                  id="username"
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
+                  id="rollno"
+                  value={rollno}
+                  onChange={(e) => setRollno(e.target.value)}
                   className="w-full pl-10 pr-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
-                  placeholder="Enter your username"
+                  placeholder="Enter your roll number"
                   required
                   autoComplete="username"
+                />
+              </div>
+            </div>
+
+            {/* Name Field */}
+            <div>
+              <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-2">
+                Name
+              </label>
+              <div className="relative">
+                <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                <input
+                  type="text"
+                  id="name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className="w-full pl-10 pr-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
+                  placeholder="Enter your name"
+                  required
                 />
               </div>
             </div>
@@ -125,7 +150,7 @@ export default function OctoberLoginPage() {
             <p className="text-gray-400 text-sm">
               Don't have an account?{' '}
               <Link
-                href="/october/register"
+                href={`/october/register?redirect=${encodeURIComponent(redirectTarget)}`}
                 className="text-cyan-400 hover:text-cyan-300 font-medium transition-colors"
               >
                 Register here

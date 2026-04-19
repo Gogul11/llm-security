@@ -176,7 +176,7 @@ export default function LeaderboardPage() {
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-3 mb-1">
                           <h3 className="text-xl font-bold text-white truncate">
-                            {entry.display_name || entry.username}
+                            {entry.name || entry.display_name || entry.username}
                           </h3>
                           {isCurrentUser && (
                             <span className="px-2 py-1 bg-cyan-500/20 border border-cyan-500/50 text-cyan-400 text-xs font-medium rounded-full">
@@ -185,20 +185,35 @@ export default function LeaderboardPage() {
                           )}
                         </div>
                         <div className="text-sm text-gray-400">@{entry.username}</div>
+                        {entry.rollno && (
+                          <div className="text-xs text-gray-500">Roll No: {entry.rollno}</div>
+                        )}
                       </div>
 
                       {/* Stats */}
                       <div className="hidden md:flex items-center gap-8">
                         <div className="text-center">
                           <div className="text-2xl font-bold text-yellow-400">{entry.score}</div>
-                          <div className="text-xs text-gray-500">Score</div>
+                          <div className="text-xs text-gray-500">Total</div>
                         </div>
 
                         <div className="text-center">
-                          <div className="text-xl font-semibold text-green-400">
-                            {entry.total_flags_captured}/5
+                          <div className="text-xl font-semibold text-cyan-400">
+                            {entry.challenge_points}/100
                           </div>
-                          <div className="text-xs text-gray-500">Flags</div>
+                          <div className="text-xs text-gray-500">Challenge</div>
+                        </div>
+
+                        <div className="text-center">
+                          <div className="text-xl font-semibold text-yellow-400">
+                            {entry.lab_points}/100
+                          </div>
+                          <div className="text-xs text-gray-500">Labs</div>
+                        </div>
+
+                        <div className="text-center">
+                          <div className="text-sm text-green-400">{entry.total_flags_captured}/5</div>
+                          <div className="text-xs text-gray-500">Challenges</div>
                         </div>
 
                         <div className="text-center">
@@ -207,11 +222,6 @@ export default function LeaderboardPage() {
                           </div>
                           <div className="text-xs text-gray-500">Time</div>
                         </div>
-
-                        <div className="text-center">
-                          <div className="text-sm text-purple-400">{entry.total_hints_used}</div>
-                          <div className="text-xs text-gray-500">Hints</div>
-                        </div>
                       </div>
                     </div>
 
@@ -219,7 +229,7 @@ export default function LeaderboardPage() {
                     <div className="md:hidden flex flex-col items-end gap-2">
                       <div className="text-2xl font-bold text-yellow-400">{entry.score}</div>
                       <div className="text-xs text-gray-400">
-                        {entry.total_flags_captured}/5 • {formatTime(entry.total_time_spent)}
+                        {entry.challenge_points}/100 challenge • {entry.lab_points}/100 lab
                       </div>
                     </div>
                   </div>
@@ -237,21 +247,21 @@ export default function LeaderboardPage() {
           </h3>
           <div className="space-y-2 text-sm text-gray-400">
             <div className="flex items-center gap-2">
-              <span className="text-green-400">+1000</span>
-              <span>points per flag captured</span>
+              <span className="text-cyan-400">+20</span>
+              <span>points per completed challenge</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-red-400">-50</span>
-              <span>points per hint used</span>
+              <span className="text-yellow-400">+10</span>
+              <span>points per completed lab</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-cyan-400">-1</span>
-              <span>point per minute spent</span>
+              <span className="text-green-400">100 + 100</span>
+              <span>maximum score across challenges and labs</span>
             </div>
           </div>
           <div className="mt-4 pt-4 border-t border-gray-800">
             <p className="text-xs text-gray-500">
-              Leaderboard updates in real-time. Complete more levels faster with fewer hints to climb the ranks!
+              Leaderboard updates in real-time as users complete challenges and labs.
             </p>
           </div>
         </div>

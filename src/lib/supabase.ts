@@ -1,6 +1,7 @@
 // Supabase client for October CTF Challenge
 import { createClient } from '@supabase/supabase-js'
 import type { Database } from './database.types'
+import type { CTFUser, CTFUserInsert } from './database.types'
 
 // Browser client (for client-side operations)
 export function createBrowserClient() {
@@ -41,23 +42,28 @@ export function createServerClient() {
 // Helper functions for common operations
 export const supabaseHelpers = {
   // Create or get user by username
-  async getOrCreateUser(client: ReturnType<typeof createBrowserClient>, username: string) {
-    const { data: existingUser, error: fetchError } = await client
-      .from('ctf_users')
+  async getOrCreateUser(
+    client: ReturnType<typeof createBrowserClient>,
+    userInput: CTFUserInsert
+  ): Promise<CTFUser> {
+    const userTable = client.from('ctf_users') as any
+
+    const { data: existingUser, error: fetchError } = await userTable
       .select('*')
-      .eq('username', username)
+      .eq('username', userInput.username)
       .single()
 
-    if (existingUser) return existingUser
+    if (existingUser as CTFUser | null) {
+      throw new Error('Username already taken')
+    }
 
-    const { data: newUser, error: createError } = await client
-      .from('ctf_users')
-      .insert({ username })
+    const { data: newUser, error: createError } = await userTable
+      .insert(userInput)
       .select()
       .single()
 
     if (createError) throw createError
-    return newUser
+    return newUser as CTFUser
   },
 
   // Start or continue level progress

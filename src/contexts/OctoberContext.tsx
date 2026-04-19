@@ -2,14 +2,17 @@
 
 import React, { createContext, useContext, useState, useEffect } from 'react'
 import { createBrowserClient } from '@/lib/supabase'
-import type { CTFUser, LevelProgress } from '@/lib/database.types'
+import { syncLabProgress } from '@/lib/lab-progress'
+import type { CTFUser, LevelProgress, LabProgress } from '@/lib/database.types'
 
 interface OctoberContextType {
   user: CTFUser | null
   isLoading: boolean
   userProgress: LevelProgress[]
+  userLabProgress: LabProgress[]
   refreshUser: () => Promise<void>
   refreshProgress: () => Promise<void>
+  refreshLabProgress: () => Promise<void>
   logout: () => void
 }
 
@@ -18,6 +21,7 @@ const OctoberContext = createContext<OctoberContextType | undefined>(undefined)
 export function OctoberProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<CTFUser | null>(null)
   const [userProgress, setUserProgress] = useState<LevelProgress[]>([])
+  const [userLabProgress, setUserLabProgress] = useState<LabProgress[]>([])
   const [isLoading, setIsLoading] = useState(true)
 
   const refreshUser = async () => {
@@ -67,9 +71,30 @@ export function OctoberProvider({ children }: { children: React.ReactNode }) {
     }
   }
 
+  const refreshLabProgress = async () => {
+    const userId = localStorage.getItem('october_ctf_user_id')
+    if (!userId) return
+
+    try {
+      const response = await fetch(`/api/labs/progress/user?userId=${userId}`)
+      if (!response.ok) {
+        throw new Error('Failed to fetch lab progress')
+      }
+
+      const result = await response.json()
+      const progress = result.data || []
+      setUserLabProgress(progress)
+      syncLabProgress(progress, userId)
+    } catch (error) {
+      console.error('Failed to fetch lab progress:', error)
+      setUserLabProgress([])
+    }
+  }
+
   const logout = () => {
     setUser(null)
     setUserProgress([])
+    setUserLabProgress([])
     localStorage.removeItem('october_ctf_user_id')
     localStorage.removeItem('october_ctf_username')
   }
@@ -81,6 +106,7 @@ export function OctoberProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (user) {
       refreshProgress()
+      refreshLabProgress()
     }
   }, [user])
 
@@ -90,8 +116,10 @@ export function OctoberProvider({ children }: { children: React.ReactNode }) {
         user,
         isLoading,
         userProgress,
+        userLabProgress,
         refreshUser,
         refreshProgress,
+        refreshLabProgress,
         logout
       }}
     >

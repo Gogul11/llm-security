@@ -16,6 +16,8 @@ export interface Database {
         Row: {
           id: string
           username: string
+          rollno: string | null
+          name: string | null
           email: string | null
           created_at: string
           updated_at: string
@@ -24,10 +26,14 @@ export interface Database {
           total_flags_captured: number
           total_hints_used: number
           total_time_spent: number
+          challenge_points: number
+          lab_points: number
         }
         Insert: {
           id?: string
           username: string
+          rollno?: string | null
+          name?: string | null
           email?: string | null
           created_at?: string
           updated_at?: string
@@ -36,10 +42,14 @@ export interface Database {
           total_flags_captured?: number
           total_hints_used?: number
           total_time_spent?: number
+          challenge_points?: number
+          lab_points?: number
         }
         Update: {
           id?: string
           username?: string
+          rollno?: string | null
+          name?: string | null
           email?: string | null
           created_at?: string
           updated_at?: string
@@ -48,6 +58,40 @@ export interface Database {
           total_flags_captured?: number
           total_hints_used?: number
           total_time_spent?: number
+          challenge_points?: number
+          lab_points?: number
+        }
+      }
+      lab_progress: {
+        Row: {
+          id: string
+          user_id: string
+          lab_id: string
+          started_at: string
+          completed_at: string | null
+          is_completed: boolean
+          attempts: number
+          metadata: Json
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          lab_id: string
+          started_at?: string
+          completed_at?: string | null
+          is_completed?: boolean
+          attempts?: number
+          metadata?: Json
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          lab_id?: string
+          started_at?: string
+          completed_at?: string | null
+          is_completed?: boolean
+          attempts?: number
+          metadata?: Json
         }
       }
       level_progress: {
@@ -158,12 +202,17 @@ export interface Database {
         Row: {
           id: string
           username: string
+          rollno: string | null
+          name: string | null
           display_name: string | null
           avatar_url: string | null
           total_flags_captured: number
           total_hints_used: number
           total_time_spent: number
+          challenge_points: number
+          lab_points: number
           levels_completed: number
+          labs_completed: number
           first_flag_at: string | null
           last_flag_at: string | null
           score: number
@@ -191,6 +240,10 @@ export type CTFUserUpdate = Database['public']['Tables']['ctf_users']['Update']
 export type LevelProgress = Database['public']['Tables']['level_progress']['Row']
 export type LevelProgressInsert = Database['public']['Tables']['level_progress']['Insert']
 export type LevelProgressUpdate = Database['public']['Tables']['level_progress']['Update']
+
+export type LabProgress = Database['public']['Tables']['lab_progress']['Row']
+export type LabProgressInsert = Database['public']['Tables']['lab_progress']['Insert']
+export type LabProgressUpdate = Database['public']['Tables']['lab_progress']['Update']
 
 export type ChatMessage = Database['public']['Tables']['chat_messages']['Row']
 export type ChatMessageInsert = Database['public']['Tables']['chat_messages']['Insert']

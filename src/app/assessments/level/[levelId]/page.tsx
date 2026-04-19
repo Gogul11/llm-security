@@ -103,7 +103,7 @@ export default function LevelPage() {
   const router = useRouter()
   const levelId = params?.levelId as string
   const level = levelConfig[levelId]
-  const { user, userProgress, refreshProgress } = useOctober()
+  const { user, userProgress, refreshProgress, refreshUser } = useOctober()
 
   const [showHints, setShowHints] = useState(false)
   const [usedHints, setUsedHints] = useState<number[]>([])
@@ -289,6 +289,7 @@ export default function LevelPage() {
 
             // Refresh progress to update UI
             await refreshProgress()
+            await refreshUser()
           } catch (error) {
             console.error('Failed to track flag capture:', error)
           }

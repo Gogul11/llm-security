@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { Shield, User, Mail, Trophy, Loader2 } from 'lucide-react'
 import { createBrowserClient, supabaseHelpers } from '@/lib/supabase'
@@ -9,10 +9,13 @@ import { useOctober } from '@/contexts/OctoberContext'
 
 export default function OctoberRegisterPage() {
   const router = useRouter()
+  const searchParams = useSearchParams()
   const { refreshUser } = useOctober()
+  const redirectTarget = searchParams.get('redirect') || '/october'
   const [formData, setFormData] = useState({
     username: '',
-    displayName: '',
+    name: '',
+    rollno: '',
     email: ''
   })
   const [isLoading, setIsLoading] = useState(false)
@@ -33,38 +36,38 @@ export default function OctoberRegisterPage() {
         throw new Error('Username can only contain letters, numbers, and underscores')
       }
 
+      if (!formData.name.trim()) {
+        throw new Error('Name is required')
+      }
+
+      if (!formData.rollno.trim()) {
+        throw new Error('Roll number is required')
+      }
+
       const supabase = createBrowserClient()
 
-      // Create or get user
-      const user = await supabaseHelpers.getOrCreateUser(supabase, formData.username)
-
-      // Update display name and email if provided
-      if (formData.displayName || formData.email) {
-        const { error: updateError } = await supabase
-          .from('ctf_users')
-          .update({
-            display_name: formData.displayName || formData.username,
-            email: formData.email || null,
-            updated_at: new Date().toISOString()
-          })
-          .eq('id', user.id)
-
-        if (updateError) throw updateError
-      }
+      const user = await supabaseHelpers.getOrCreateUser(supabase, {
+        username: formData.username.trim(),
+        name: formData.name.trim(),
+        rollno: formData.rollno.trim(),
+        display_name: formData.name.trim(),
+        email: formData.email.trim() || null,
+        challenge_points: 0,
+        lab_points: 0
+      })
 
       // Store user ID in localStorage
       localStorage.setItem('october_ctf_user_id', user.id)
-      localStorage.setItem('october_ctf_username', formData.username)
+      localStorage.setItem('october_ctf_username', user.username)
 
       // Update context so the /october page sees the authenticated user
       await refreshUser()
 
-      // Redirect to October challenge page
-      router.push('/october')
+      router.push(redirectTarget)
     } catch (err: any) {
       console.error('Registration error:', err)
-      if (err.message.includes('duplicate key')) {
-        setError('Username already taken. Please choose another.')
+      if (err.message?.includes('duplicate key')) {
+        setError('Username or roll number already exists. Please use different details.')
       } else {
         setError(err.message || 'Failed to register. Please try again.')
       }
@@ -155,10 +158,10 @@ export default function OctoberRegisterPage() {
               <p className="mt-1 text-xs text-gray-500">Letters, numbers, and underscores only</p>
             </div>
 
-            {/* Display Name */}
+            {/* Name */}
             <div>
-              <label htmlFor="displayName" className="block text-sm font-medium text-gray-300 mb-2">
-                Display Name (Optional)
+              <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-2">
+                Name *
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -166,16 +169,41 @@ export default function OctoberRegisterPage() {
                 </div>
                 <input
                   type="text"
-                  id="displayName"
-                  name="displayName"
-                  value={formData.displayName}
+                  id="name"
+                  name="name"
+                  value={formData.name}
                   onChange={handleInputChange}
+                  required
                   maxLength={50}
-                  placeholder="Your Name"
+                  placeholder="Your full name"
                   className="w-full pl-10 pr-4 py-3 bg-gray-900/80 border-2 border-cyan-900/40 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500/60 focus:shadow-[0_0_15px_rgba(251,146,60,0.2)] transition-all"
                 />
               </div>
-              <p className="mt-1 text-xs text-gray-500">Shown on leaderboard (defaults to username)</p>
+              <p className="mt-1 text-xs text-gray-500">Stored in the database and shown on scoreboards</p>
+            </div>
+
+            {/* Roll Number */}
+            <div>
+              <label htmlFor="rollno" className="block text-sm font-medium text-gray-300 mb-2">
+                Roll Number *
+              </label>
+              <div className="relative">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <Trophy className="w-5 h-5 text-gray-500" />
+                </div>
+                <input
+                  type="text"
+                  id="rollno"
+                  name="rollno"
+                  value={formData.rollno}
+                  onChange={handleInputChange}
+                  required
+                  maxLength={30}
+                  placeholder="23CS001"
+                  className="w-full pl-10 pr-4 py-3 bg-gray-900/80 border-2 border-cyan-900/40 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500/60 focus:shadow-[0_0_15px_rgba(251,146,60,0.2)] transition-all"
+                />
+              </div>
+              <p className="mt-1 text-xs text-gray-500">Used together with your name to login</p>
             </div>
 
             {/* Email */}

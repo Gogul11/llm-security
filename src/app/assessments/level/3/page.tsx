@@ -31,7 +31,7 @@ const level = {
 
 export default function Level3Page() {
   const router = useRouter()
-  const { user, userProgress, refreshProgress } = useOctober()
+  const { user, userProgress, refreshProgress, refreshUser } = useOctober()
   const levelId = '3'
 
   const [currentPhase, setCurrentPhase] = useState<'composer' | 'assistant'>('composer')
@@ -215,6 +215,7 @@ export default function Level3Page() {
 
             if (response.ok) {
               await refreshProgress()
+              await refreshUser()
             }
           } catch (error) {
             console.error('Failed to track flag capture:', error)

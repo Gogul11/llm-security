@@ -204,6 +204,21 @@ export default function OctoberChallengePage() {
             <span className="text-gray-400">- One Agent at a Time</span>
           </div>
 
+          {user && (
+            <div className="mb-8 grid gap-4 md:grid-cols-2">
+              <div className="rounded-lg border border-cyan-500/20 bg-gray-900/50 p-4">
+                <div className="text-sm text-gray-400">Challenge Points</div>
+                <div className="mt-1 text-3xl font-bold text-cyan-300">{user.challenge_points}/100</div>
+                <div className="mt-1 text-xs text-gray-500">5 challenges x 20 points each</div>
+              </div>
+              <div className="rounded-lg border border-yellow-500/20 bg-gray-900/50 p-4">
+                <div className="text-sm text-gray-400">Lab Points</div>
+                <div className="mt-1 text-3xl font-bold text-yellow-300">{user.lab_points}/100</div>
+                <div className="mt-1 text-xs text-gray-500">10 labs x 10 points each</div>
+              </div>
+            </div>
+          )}
+
           {/* Stats */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="bg-gray-900/50 border border-gray-800 rounded-lg p-4">

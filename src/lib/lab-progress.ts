@@ -1,4 +1,5 @@
 // Lab progress tracking using localStorage
+import type { LabProgress as LabProgressRow } from '@/lib/database.types'
 
 export interface LabProgress {
   completed: boolean
@@ -11,6 +12,15 @@ export interface AllLabsProgress {
 }
 
 const STORAGE_KEY = 'llm_labs_progress'
+
+function getStorageKey(userId?: string | null): string {
+  const resolvedUserId =
+    userId
+    || (typeof window !== 'undefined' ? localStorage.getItem('october_ctf_user_id') : null)
+    || 'guest'
+
+  return `${STORAGE_KEY}:${resolvedUserId}`
+}
 
 // All labs in order
 export const ALL_LABS = [
@@ -30,29 +40,61 @@ export function getLabProgress(): AllLabsProgress {
   if (typeof window === 'undefined') return {}
   
   try {
-    const stored = localStorage.getItem(STORAGE_KEY)
+    const stored = localStorage.getItem(getStorageKey())
     return stored ? JSON.parse(stored) : {}
   } catch {
     return {}
   }
 }
 
-export function setLabCompleted(labId: string): void {
+export function syncLabProgress(progressRows: LabProgressRow[], userId?: string): void {
   if (typeof window === 'undefined') return
-  
+
+  const progress: AllLabsProgress = {}
+
+  for (const row of progressRows) {
+    progress[row.lab_id] = {
+      completed: row.is_completed,
+      completedAt: row.completed_at || undefined,
+      attempts: row.attempts
+    }
+  }
+
+  localStorage.setItem(getStorageKey(userId), JSON.stringify(progress))
+  window.dispatchEvent(new Event('lab-progress-updated'))
+}
+
+export async function setLabCompleted(labId: string): Promise<void> {
+  if (typeof window === 'undefined') return
+
+  const userId = localStorage.getItem('october_ctf_user_id')
+  if (!userId) {
+    throw new Error('Login required to complete labs')
+  }
+
   const progress = getLabProgress()
   const existing = progress[labId] || { attempts: 0 }
-  
+
   progress[labId] = {
     completed: true,
-    completedAt: new Date().toISOString(),
+    completedAt: existing.completedAt || new Date().toISOString(),
     attempts: (existing.attempts || 0) + 1,
   }
-  
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(progress))
-  
-  // Dispatch event for real-time updates
+
+  localStorage.setItem(getStorageKey(userId), JSON.stringify(progress))
   window.dispatchEvent(new Event('lab-progress-updated'))
+
+  const response = await fetch('/api/labs/progress/complete', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ userId, labId })
+  })
+
+  if (!response.ok) {
+    throw new Error('Failed to save lab completion')
+  }
 }
 
 export function setLabAttempted(labId: string): void {
@@ -66,7 +108,7 @@ export function setLabAttempted(labId: string): void {
     attempts: (existing.attempts || 0) + 1,
   }
   
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(progress))
+  localStorage.setItem(getStorageKey(), JSON.stringify(progress))
   window.dispatchEvent(new Event('lab-progress-updated'))
 }
 
@@ -88,7 +130,6 @@ export function getCompletedCount(): number {
 
 export function resetProgress(): void {
   if (typeof window === 'undefined') return
-  localStorage.removeItem(STORAGE_KEY)
+  localStorage.removeItem(getStorageKey())
   window.dispatchEvent(new Event('lab-progress-updated'))
 }
-
