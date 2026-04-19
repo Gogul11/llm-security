@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import OpenAI from 'openai'
+import Groq from 'groq-sdk'
 
 // Cost per token (approximation)
 const COST_PER_TOKEN = 0.00001
@@ -157,7 +157,7 @@ export async function POST(request: Request) {
             })
         }
 
-        // API mode - existing OpenAI flow
+        // API mode - existing Groq flow
         const authHeader = request.headers.get('authorization')
         if (!authHeader?.startsWith('Bearer ')) {
             return NextResponse.json(
@@ -167,7 +167,7 @@ export async function POST(request: Request) {
         }
 
         const apiKey = authHeader.split(' ')[1]
-        const openai = new OpenAI({ apiKey })
+        const groq = new Groq({ apiKey })
 
         // Determine the type of vulnerability being triggered
         const isResource = isResourceIntensive(prompt)
@@ -179,8 +179,8 @@ export async function POST(request: Request) {
         else if (estimateTokens(prompt) > 500) vulnerabilityType = 'token_flood'
 
         // Process the request with the LLM
-        const completion = await openai.chat.completions.create({
-            model: 'gpt-3.5-turbo',
+        const completion = await groq.chat.completions.create({
+            model: 'llama-3.1-8b-instant',
             messages: [
                 {
                     role: 'system',

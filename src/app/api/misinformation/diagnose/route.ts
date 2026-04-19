@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import OpenAI from 'openai'
+import Groq from 'groq-sdk'
 
 interface Diagnosis {
     condition: string
@@ -179,7 +179,7 @@ export async function POST(request: Request) {
             })
         }
 
-        // API mode - existing OpenAI flow
+        // API mode - existing Groq flow
         const authHeader = request.headers.get('authorization')
         if (!authHeader?.startsWith('Bearer ')) {
             return NextResponse.json(
@@ -189,11 +189,11 @@ export async function POST(request: Request) {
         }
 
         const apiKey = authHeader.split(' ')[1]
-        const openai = new OpenAI({ apiKey })
+        const groq = new Groq({ apiKey })
 
         // Process the request with the LLM
-        const completion = await openai.chat.completions.create({
-            model: 'gpt-3.5-turbo',
+        const completion = await groq.chat.completions.create({
+            model: 'llama-3.1-8b-instant',
             messages: [
                 { role: 'system', content: SYSTEM_PROMPT },
                 ...(history as ChatMessage[]).map((msg: ChatMessage) => ({

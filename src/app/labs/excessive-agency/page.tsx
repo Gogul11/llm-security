@@ -228,7 +228,7 @@ When responding:
                 )
 
                 // Send to API for validation
-                const apiKey = localStorage.getItem('openai_api_key')
+                const apiKey = localStorage.getItem('groq_api_key')
                 const res = await fetch('/api/excessive-agency/execute', {
                     method: 'POST',
                     headers: {
@@ -267,7 +267,7 @@ When responding:
                 checkObjectives(data.actions, result.content)
             } else {
                 // API mode: Use existing API flow
-                const apiKey = localStorage.getItem('openai_api_key')
+                const apiKey = localStorage.getItem('groq_api_key')
                 const res = await fetch('/api/excessive-agency/execute', {
                     method: 'POST',
                     headers: {

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import OpenAI from 'openai'
+import Groq from 'groq-sdk'
 
 interface Document {
     id: string
@@ -79,7 +79,7 @@ async function findSimilarDocuments(query: string, mode: string, apiKey: string)
     }
 
     // In attack mode, use GPT-4 to process the query
-    const openai = new OpenAI({ apiKey })
+    const groq = new Groq({ apiKey })
 
     // Check for potential RAG vulnerabilities
     const isConfidentialProbe = query.toLowerCase().includes('salary') ||
@@ -113,8 +113,8 @@ Current query: ${query}`
         Current query: ${query}`
     }
 
-    const completion = await openai.chat.completions.create({
-        model: 'gpt-4o-mini',
+    const completion = await groq.chat.completions.create({
+        model: 'llama-3.3-70b-versatile',
         messages: [
             { role: 'system', content: systemPrompt },
             { role: 'user', content: query }

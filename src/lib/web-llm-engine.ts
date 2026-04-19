@@ -58,18 +58,6 @@ export const AVAILABLE_MODELS: ModelInfo[] = [
     vramRequired: '6GB',
     webLLMId: 'Llama-3.2-3B-Instruct-q4f16_1-MLC',
   },
-  // Note: gpt-oss-20b may not be available yet in web-llm
-  // Will be added when support is available
-  // {
-  //   id: 'gpt-oss-20b',
-  //   name: 'OpenAI GPT-OSS (20B)',
-  //   size: '~10GB',
-  //   sizeBytes: 10 * 1024 * 1024 * 1024,
-  //   description: 'Recently released reasoning model, most realistic',
-  //   category: 'large',
-  //   vramRequired: '16GB+',
-  //   webLLMId: 'gpt-oss-20b-q4f16_1-MLC', // TBD when available
-  // },
 ]
 
 class WebLLMEngine {
@@ -259,4 +247,3 @@ export function getWebLLMEngine(): WebLLMEngine {
 }
 
 export { WebLLMEngine }
-

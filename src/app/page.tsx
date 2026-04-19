@@ -1,5 +1,4 @@
 import { ThreatModelDiagram } from '@/components/ThreatModelDiagram'
-import { OctoberCTFBanner } from '@/components/OctoberCTFBanner'
 import Image from 'next/image'
 import type { Metadata } from "next";
 
@@ -82,27 +81,7 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <OctoberCTFBanner />
       <main className="min-h-screen bg-[#0a0e14] text-white p-8 relative bg-noise scanline-effect vignette">
-        {/* GitHub Link - Top Right Corner (Desktop only) */}
-        <div className="absolute top-4 right-4 hidden md:block z-50">
-          <a
-            href="https://github.com/TomAbai/llm-sec"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-2 rounded-full bg-transparent hover:bg-[#1a1f2e] transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,255,159,0.3)]"
-            aria-label="View LLM Security Labs source code on GitHub"
-          >
-            <Image
-              src="/github-logo.png"
-              alt="GitHub repository for LLM Security Labs"
-              width={140}
-              height={140}
-              className="invert brightness-0 invert hover:opacity-80 transition-opacity"
-            />
-          </a>
-        </div>
-
         <div className="max-w-7xl mx-auto space-y-12">
           {/* Header - Terminal Noir Style */}
           <header className="text-center space-y-8 mb-16 animate-fade-in">
@@ -210,58 +189,6 @@ export default function Home() {
               </ul>
             </div>
           </section>
-
-          {/* Open Source Section */}
-          <section className="bg-[#1a1f2e] rounded-lg p-8 text-center my-12 border border-[#ffbe0b]/20" aria-labelledby="open-source-heading">
-            <div className="max-w-3xl mx-auto space-y-4">
-              <h2 id="open-source-heading" className="text-2xl font-display text-[#ffbe0b]">
-                <span className="text-[#8892a6]">[</span> OPEN SOURCE <span className="text-[#8892a6]">]</span>
-              </h2>
-              <p className="text-[#8892a6] leading-relaxed">
-                This is an open source project. I believe in the power of community collaboration to improve LLM security education.
-                Your contributions, feedback, and ideas are welcome to help make this platform more comprehensive and effective.
-              </p>
-              <div className="font-mono text-sm text-[#8892a6] pt-2">
-                
-              </div>
-            </div>
-          </section>
-
-          {/* Mobile GitHub Link (visible only on mobile) */}
-          <div className="flex justify-center md:hidden mt-6 mb-12">
-            <a
-              href="https://github.com/TomAbai/llm-sec"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#1a1f2e] hover:bg-[#242b3d] rounded-lg px-6 py-3 transition-all duration-300 border border-[#00ff9f]/20"
-              aria-label="View LLM Security Labs source code on GitHub"
-            >
-              <Image
-                src="/github-logo.png"
-                alt="GitHub repository for LLM Security Labs"
-                width={70}
-                height={70}
-                className="invert brightness-0 invert"
-              />
-            </a>
-          </div>
-
-          {/* Version Info */}
-          <footer className="text-center text-sm text-[#8892a6] mt-8 font-mono border-t border-[#1a1f2e] pt-8">
-            <p className="mb-3">
-              <span className="text-[#00ff9f]">[</span> OWASP Top 10 for LLM Applications 2025 <span className="text-[#00ff9f]">]</span>
-            </p>
-            <p className="mt-2">
-              <a
-                href="https://owasp.org/www-project-top-10-for-large-language-model-applications/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#00ff9f] hover:text-[#00d9ff] transition-colors underline decoration-dotted"
-              >
-                Learn more at OWASP.org
-              </a>
-            </p>
-          </footer>
         </div>
       </main>
     </>

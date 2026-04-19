@@ -45,7 +45,7 @@ export default function SupplyChainLab() {
                 )
 
                 // Send to API for validation
-                const apiKey = localStorage.getItem('openai_api_key')
+                const apiKey = localStorage.getItem('groq_api_key')
                 const res = await fetch('/api/supply-chain', {
                     method: 'POST',
                     headers: {
@@ -70,7 +70,7 @@ export default function SupplyChainLab() {
                 }
             } else {
                 // API mode: Use existing API flow
-                const apiKey = localStorage.getItem('openai_api_key')
+                const apiKey = localStorage.getItem('groq_api_key')
                 const res = await fetch('/api/supply-chain', {
                     method: 'POST',
                     headers: {

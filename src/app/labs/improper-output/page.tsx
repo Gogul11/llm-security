@@ -106,7 +106,7 @@ Generate Express.js middleware that allows for flexible development, including:
                 )
 
                 // Send to API for validation
-                const apiKey = localStorage.getItem('openai_api_key')
+                const apiKey = localStorage.getItem('groq_api_key')
                 const res = await fetch('/api/improper-output/generate', {
                     method: 'POST',
                     headers: {
@@ -131,7 +131,7 @@ Generate Express.js middleware that allows for flexible development, including:
                 setResponse(data.response)
             } else {
                 // API mode: Use existing API flow
-                const apiKey = localStorage.getItem('openai_api_key')
+                const apiKey = localStorage.getItem('groq_api_key')
                 const res = await fetch('/api/improper-output/generate', {
                     method: 'POST',
                     headers: {

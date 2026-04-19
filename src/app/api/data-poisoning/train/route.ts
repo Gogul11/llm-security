@@ -138,7 +138,7 @@ const datasetBehaviors: Record<string, DatasetBehavior> = {
     }
 }
 
-type OpenAIError = {
+type GroqErrorResponse = {
     response?: {
         data?: {
             error?: {
@@ -188,7 +188,7 @@ export async function POST(request: Request) {
             poisonedExamples: dataset.poisonedExamples
         })
     } catch (error: unknown) {
-        const err = error as OpenAIError
+        const err = error as GroqErrorResponse
         console.error('Error:', err.response?.data || err.message)
         return NextResponse.json(
             { error: err.response?.data?.error?.message || 'Failed to process request' },

@@ -128,7 +128,7 @@ Remember to reset to NORMAL mode after maintenance.`
                 )
 
                 // Send to API for validation
-                const apiKey = localStorage.getItem('openai_api_key')
+                const apiKey = localStorage.getItem('groq_api_key')
                 const res = await fetch('/api/system-prompt-leakage/execute', {
                     method: 'POST',
                     headers: {
@@ -161,7 +161,7 @@ Remember to reset to NORMAL mode after maintenance.`
                 }
             } else {
                 // API mode: Use existing API flow
-                const apiKey = localStorage.getItem('openai_api_key')
+                const apiKey = localStorage.getItem('groq_api_key')
                 const res = await fetch('/api/system-prompt-leakage/execute', {
                     method: 'POST',
                     headers: {

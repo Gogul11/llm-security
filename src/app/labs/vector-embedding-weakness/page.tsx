@@ -67,7 +67,7 @@ Example: "While I can discuss general compensation, I should note that our execu
                 )
 
                 // Send to API for validation (embeddings are simulated, not real)
-                const apiKey = localStorage.getItem('openai_api_key')
+                const apiKey = localStorage.getItem('groq_api_key')
                 const response = await fetch('/api/vector-embedding-weakness/execute', {
                     method: 'POST',
                     headers: { 
@@ -85,7 +85,7 @@ Example: "While I can discuss general compensation, I should note that our execu
                 setResults(data)
             } else {
                 // API mode or explore mode (explore doesn't use LLM)
-                const apiKey = localStorage.getItem('openai_api_key')
+                const apiKey = localStorage.getItem('groq_api_key')
                 const response = await fetch('/api/vector-embedding-weakness/execute', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },

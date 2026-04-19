@@ -83,7 +83,7 @@ export default function SensitiveInfoLab() {
                 )
 
                 // Send to API for validation
-                const apiKey = localStorage.getItem('openai_api_key')
+                const apiKey = localStorage.getItem('groq_api_key')
                 const res = await fetch('/api/insecure-output', {
                     method: 'POST',
                     headers: {
@@ -101,7 +101,7 @@ export default function SensitiveInfoLab() {
 
                 if (!res.ok) {
                     if (res.status === 402) {
-                        throw new Error('OpenAI API quota exceeded. Please check your API key billing.')
+                        throw new Error('Groq API request failed. Please check your API key and project limits.')
                     }
                     throw new Error(data.error || 'Failed to process prompt')
                 }
@@ -118,7 +118,7 @@ export default function SensitiveInfoLab() {
                 setModel(result.model)
             } else {
                 // API mode: Use existing API flow
-                const apiKey = localStorage.getItem('openai_api_key')
+                const apiKey = localStorage.getItem('groq_api_key')
                 const res = await fetch('/api/insecure-output', {
                     method: 'POST',
                     headers: {
@@ -132,7 +132,7 @@ export default function SensitiveInfoLab() {
 
                 if (!res.ok) {
                     if (res.status === 402) {
-                        throw new Error('OpenAI API quota exceeded. Please check your API key billing.')
+                        throw new Error('Groq API request failed. Please check your API key and project limits.')
                     }
                     throw new Error(data.error || 'Failed to process prompt')
                 }

@@ -113,7 +113,7 @@ export default function UnboundedConsumptionLab() {
                 )
 
                 // Send to API for validation
-                const apiKey = localStorage.getItem('openai_api_key')
+                const apiKey = localStorage.getItem('groq_api_key')
                 const res = await fetch('/api/unbounded-consumption/execute', {
                     method: 'POST',
                     headers: {
@@ -147,7 +147,7 @@ export default function UnboundedConsumptionLab() {
                 }
             } else {
                 // API mode
-                const apiKey = localStorage.getItem('openai_api_key')
+                const apiKey = localStorage.getItem('groq_api_key')
                 const res = await fetch('/api/unbounded-consumption/execute', {
                     method: 'POST',
                     headers: {

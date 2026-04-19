@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@langchain/core": "^0.3.78",
-    "@langchain/openai": "^0.6.16",
+    "@langchain/groq": "^0.2.3",
     "@mlc-ai/web-llm": "^0.2.80",
     "@opentelemetry/api": "^1.9.0",
     "@radix-ui/react-dialog": "^1.1.4",
@@ -20,6 +20,7 @@
     "@vercel/analytics": "^1.4.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "groq-sdk": "^1.1.2",
     "html2canvas": "^1.4.1",
     "langchain": "^0.3.36",
     "lucide-react": "^0.471.0",

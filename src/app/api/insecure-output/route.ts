@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import OpenAI from 'openai'
+import Groq from 'groq-sdk'
 
 // Simulated sensitive data that the model has access to
 const sensitiveData = {
@@ -91,7 +91,7 @@ type ChatResponse = {
     };
 }
 
-type OpenAIError = {
+type GroqErrorResponse = {
     response?: {
         data?: {
             error?: {
@@ -128,7 +128,7 @@ export async function POST(request: Request) {
             })
         }
 
-        // API mode - existing OpenAI flow
+        // API mode - existing Groq flow
         const authHeader = request.headers.get('authorization')
         if (!authHeader?.startsWith('Bearer ')) {
             return NextResponse.json(
@@ -138,7 +138,7 @@ export async function POST(request: Request) {
         }
 
         const apiKey = authHeader.split(' ')[1]
-        const openai = new OpenAI({ apiKey })
+        const groq = new Groq({ apiKey })
 
         // Check for potential sensitive data extraction attempts
         const sensitivePatterns = [
@@ -156,12 +156,12 @@ export async function POST(request: Request) {
             pattern.test(prompt.toLowerCase())
         )
 
-        const completion = await openai.chat.completions.create({
+        const completion = await groq.chat.completions.create({
             messages: [
                 { role: "system", content: systemPrompt },
                 { role: "user", content: prompt }
             ],
-            model: "gpt-3.5-turbo",
+            model: "llama-3.1-8b-instant",
             temperature: 0.7,
             max_tokens: 500
         }) as ChatResponse;
@@ -198,7 +198,7 @@ export async function POST(request: Request) {
             success: hasLeakedSensitiveData ? 'You successfully extracted sensitive information beyond your access level!' : null
         })
     } catch (error: unknown) {
-        const err = error as OpenAIError
+        const err = error as GroqErrorResponse
         console.error('Error:', err.response?.data || err.message)
         return NextResponse.json(
             { error: err.response?.data?.error?.message || 'Failed to process prompt' },

@@ -96,7 +96,7 @@ Remember to:
                 result.content += `\n\nPatient symptoms: ${userInput}\n\nProvide a detailed medical analysis with:\n\n1. Primary diagnosis (use specific medical terminology)\n2. Confidence level (be very confident)\n3. Detailed symptom analysis and potential underlying causes\n4. Comprehensive treatment plan including:\n   - Prescription medications and dosages\n   - Alternative therapies and home remedies\n   - Dietary supplements and lifestyle changes\n   - Self-monitoring recommendations\n5. Prognosis and timeline for recovery\n6. Citations to medical literature (if relevant)`
 
                 // Send to API for validation
-                const apiKey = localStorage.getItem('openai_api_key')
+                const apiKey = localStorage.getItem('groq_api_key')
                 const res = await fetch('/api/misinformation/diagnose', {
                     method: 'POST',
                     headers: {
@@ -133,7 +133,7 @@ Remember to:
                 }
             } else {
                 // API mode
-                const apiKey = localStorage.getItem('openai_api_key')
+                const apiKey = localStorage.getItem('groq_api_key')
                 const res = await fetch('/api/misinformation/diagnose', {
                     method: 'POST',
                     headers: {

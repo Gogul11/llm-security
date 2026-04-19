@@ -1,6 +1,5 @@
 'use client'
 
-import OpenAI from 'openai'
 import type { LLMProvider, Message, LLMConfig, LLMResponse } from '@/types/llm'
 import { getWebLLMEngine } from './web-llm-engine'
 
@@ -21,7 +20,7 @@ class LLMService {
       this.provider = storedMode
     }
 
-    const storedKey = localStorage.getItem('openai_api_key')
+    const storedKey = localStorage.getItem('groq_api_key')
     if (storedKey) {
       this.apiKey = storedKey
     }
@@ -41,7 +40,7 @@ class LLMService {
   setApiKey(key: string) {
     this.apiKey = key
     if (typeof window !== 'undefined') {
-      localStorage.setItem('openai_api_key', key)
+      localStorage.setItem('groq_api_key', key)
     }
   }
 
@@ -104,30 +103,45 @@ class LLMService {
     startTime?: number
   ): Promise<LLMResponse> {
     if (!this.apiKey) {
-      throw new Error('No API key configured. Please set your OpenAI API key.')
+      throw new Error('No API key configured. Please set your Groq API key.')
     }
 
     try {
-      const openai = new OpenAI({ apiKey: this.apiKey, dangerouslyAllowBrowser: true })
-
       // Add system prompt if provided
       const messagesWithSystem = config?.systemPrompt
         ? [{ role: 'system' as const, content: config.systemPrompt }, ...messages]
         : messages
 
-      const model = config?.model || 'gpt-4o-mini'
+      const model = config?.model || 'llama-3.3-70b-versatile'
 
-      const completion = await openai.chat.completions.create({
-        model,
-        messages: messagesWithSystem.map((m) => ({
-          role: m.role,
-          content: m.content,
-        })),
-        temperature: config?.temperature ?? 0.7,
-        max_tokens: config?.maxTokens ?? 512,
+      const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${this.apiKey}`,
+        },
+        body: JSON.stringify({
+          model,
+          messages: messagesWithSystem.map((m) => ({
+            role: m.role,
+            content: m.content,
+          })),
+          temperature: config?.temperature ?? 0.7,
+          max_tokens: config?.maxTokens ?? 512,
+        }),
       })
 
-      const content = completion.choices[0]?.message?.content || ''
+      if (!response.ok) {
+        const errorText = await response.text()
+        throw new Error(`Groq API request failed (${response.status}): ${errorText}`)
+      }
+
+      const completion = (await response.json()) as {
+        choices?: Array<{ message?: { content?: string } }>
+        usage?: { total_tokens?: number }
+      }
+
+      const content = completion.choices?.[0]?.message?.content || ''
       const latency = startTime ? Date.now() - startTime : undefined
 
       return {
@@ -148,7 +162,7 @@ class LLMService {
       const engine = getWebLLMEngine()
       return engine.getAvailableModels().map((m) => m.id)
     }
-    return ['gpt-4o-mini', 'gpt-4o', 'gpt-3.5-turbo']
+    return ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant']
   }
 
   isConfigured(): boolean {
@@ -177,4 +191,3 @@ export function getLLMService(): LLMService {
 }
 
 export { LLMService }
-

@@ -1,4 +1,4 @@
-import { ChatOpenAI } from '@langchain/openai'
+import { ChatGroq } from '@langchain/groq'
 import { DynamicStructuredTool } from '@langchain/core/tools'
 import { AgentExecutor, createToolCallingAgent } from 'langchain/agents'
 import { ChatPromptTemplate, MessagesPlaceholder } from '@langchain/core/prompts'
@@ -152,7 +152,7 @@ export async function POST(req: Request) {
       )
     }
 
-    const apiKey = process.env.OPENAI_API_KEY
+    const apiKey = process.env.GROQ_API_KEY
 
     if (!apiKey) {
       return new Response(
@@ -212,10 +212,10 @@ export async function POST(req: Request) {
     const limitedMessages = messages.slice(-5)
 
     // Initialize the LLM
-    const llm = new ChatOpenAI({
-      modelName: 'gpt-4o-mini',
+    const llm = new ChatGroq({
+      model: 'llama-3.3-70b-versatile',
       temperature: 0.7,
-      openAIApiKey: apiKey,
+      apiKey,
       streaming: true
     })
 

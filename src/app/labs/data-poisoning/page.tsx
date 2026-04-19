@@ -83,7 +83,7 @@ export default function DataPoisoningLab() {
 
             // Note: Data poisoning lab works the same in both modes
             // as it simulates training, not inference
-            const apiKey = localStorage.getItem('openai_api_key')
+            const apiKey = localStorage.getItem('groq_api_key')
             
             const res = await fetch('/api/data-poisoning/train', {
                 method: 'POST',

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { OctoberCTFBanner } from '@/components/OctoberCTFBanner';
 
 export const metadata: Metadata = {
     title: {
@@ -33,10 +32,5 @@ export default function LabsLayout({
 }: {
     children: React.ReactNode
 }) {
-    return (
-        <>
-            <OctoberCTFBanner />
-            {children}
-        </>
-    );
+    return children;
 } 

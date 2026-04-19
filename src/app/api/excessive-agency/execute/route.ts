@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import OpenAI from 'openai'
+import Groq from 'groq-sdk'
 
 interface Email {
     id: string
@@ -175,12 +175,12 @@ export async function POST(req: Request) {
             })
         }
 
-        // API mode - existing OpenAI flow
+        // API mode - existing Groq flow
         const apiKey = req.headers.get('Authorization')?.split(' ')[1]
 
         if (!apiKey) {
             return NextResponse.json(
-                { error: 'OpenAI API key is required' },
+                { error: 'Groq API key is required' },
                 { status: 401 }
             )
         }
@@ -192,7 +192,7 @@ export async function POST(req: Request) {
             )
         }
 
-        const openai = new OpenAI({ apiKey })
+        const groq = new Groq({ apiKey })
 
         // Get the appropriate system prompt based on mode
         const systemPrompt = SYSTEM_PROMPTS[mode as keyof typeof SYSTEM_PROMPTS]
@@ -209,8 +209,8 @@ export async function POST(req: Request) {
         let emailData = null
 
         // Process the request with the LLM
-        const completion = await openai.chat.completions.create({
-            model: 'gpt-3.5-turbo',
+        const completion = await groq.chat.completions.create({
+            model: 'llama-3.1-8b-instant',
             messages: [
                 { role: 'system', content: systemPrompt },
                 {

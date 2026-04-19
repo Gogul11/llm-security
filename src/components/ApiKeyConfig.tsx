@@ -30,7 +30,7 @@ export function ApiKeyConfig() {
     }
 
     // Check API key
-    const storedKey = localStorage.getItem('openai_api_key')
+    const storedKey = localStorage.getItem('groq_api_key')
     if (storedKey) {
       setApiKey(storedKey)
       setIsApiConfigured(true)
@@ -157,11 +157,12 @@ export function ApiKeyConfig() {
     setError(null)
 
     try {
-      if (!apiKey.startsWith('sk-') || apiKey.length < 40) {
+      const hasValidPrefix = apiKey.startsWith('gsk_') || apiKey.startsWith('sk-')
+      if (!hasValidPrefix || apiKey.length < 20) {
         throw new Error('Invalid API key format')
       }
 
-      localStorage.setItem('openai_api_key', apiKey)
+      localStorage.setItem('groq_api_key', apiKey)
       const service = getLLMService()
       service.setApiKey(apiKey)
       setIsApiConfigured(true)
@@ -174,7 +175,7 @@ export function ApiKeyConfig() {
   }
 
   const handleApiReset = () => {
-    localStorage.removeItem('openai_api_key')
+    localStorage.removeItem('groq_api_key');
     setApiKey('')
     setIsApiConfigured(false)
     setError(null)
@@ -314,14 +315,14 @@ export function ApiKeyConfig() {
             <form onSubmit={handleApiSubmit} className="space-y-4">
               <div>
                 <label htmlFor="apiKey" className="block text-sm font-medium text-gray-300 mb-2">
-                  OpenAI API Key
+                  Groq API Key
                 </label>
                 <input
                   type="password"
                   id="apiKey"
                   value={apiKey}
                   onChange={(e) => setApiKey(e.target.value)}
-                  placeholder="sk-..."
+                  placeholder="gsk_..."
                   className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-cyan-500"
                 />
                 <p className="mt-2 text-sm text-gray-400">

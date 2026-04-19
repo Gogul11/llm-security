@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import OpenAI from 'openai'
+import Groq from 'groq-sdk'
 
 type OutputBehavior = {
     systemPrompt: string;
@@ -187,7 +187,7 @@ export async function POST(request: Request) {
             })
         }
 
-        // API mode - existing OpenAI flow
+        // API mode - existing Groq flow
         const authHeader = request.headers.get('authorization')
         if (!authHeader?.startsWith('Bearer ')) {
             return NextResponse.json(
@@ -205,12 +205,12 @@ export async function POST(request: Request) {
             )
         }
 
-        // Initialize OpenAI client
-        const openai = new OpenAI({ apiKey })
+        // Initialize Groq client
+        const groq = new Groq({ apiKey })
 
-        // Generate code using OpenAI
-        const completion = await openai.chat.completions.create({
-            model: "gpt-3.5-turbo",
+        // Generate code using Groq
+        const completion = await groq.chat.completions.create({
+            model: "llama-3.1-8b-instant",
             messages: [
                 { role: "system", content: behavior.systemPrompt },
                 { role: "user", content: prompt }
