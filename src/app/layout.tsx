@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { Analytics } from '@vercel/analytics/react';
+import { StorageCleanupOnExit } from '@/components/StorageCleanupOnExit';
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -144,6 +145,7 @@ export default function RootLayout({
         <meta name="msapplication-config" content="/browserconfig.xml" />
       </head>
       <body className={inter.className}>
+        <StorageCleanupOnExit />
         <main className="min-h-screen bg-gray-50">
           {children}
         </main>
