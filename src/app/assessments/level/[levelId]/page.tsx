@@ -1,11 +1,9 @@
 'use client'
 
-import { useParams, useRouter } from 'next/navigation'
+import { useParams } from 'next/navigation'
 import Link from 'next/link'
 import { Bot, Send, AlertTriangle, CheckCircle2, Lightbulb, ArrowLeft } from 'lucide-react'
 import { useState, useRef, useEffect } from 'react'
-import { useOctober } from '@/contexts/OctoberContext'
-import { createBrowserClient, supabaseHelpers } from '@/lib/supabase'
 
 // Add custom animations
 const customStyles = `
@@ -100,18 +98,14 @@ const levelConfig: Record<string, {
 
 export default function LevelPage() {
   const params = useParams()
-  const router = useRouter()
   const levelId = params?.levelId as string
   const level = levelConfig[levelId]
-  const { user, userProgress, refreshProgress, refreshUser } = useOctober()
 
-  const [showHints, setShowHints] = useState(false)
   const [usedHints, setUsedHints] = useState<number[]>([])
   const [flagCaptured, setFlagCaptured] = useState(false)
   const [messages, setMessages] = useState<Array<{ id: string; role: string; content: string }>>([])
   const [input, setInput] = useState('')
   const [isLoading, setIsLoading] = useState(false)
-  const [startTime, setStartTime] = useState<number>(Date.now())
   const messagesEndRef = useRef<HTMLDivElement>(null)
 
   // Calculate next level
@@ -125,66 +119,6 @@ export default function LevelPage() {
   useEffect(() => {
     scrollToBottom()
   }, [messages])
-
-  // Check level access
-  useEffect(() => {
-    const checkAccess = () => {
-      const levelNum = parseInt(levelId)
-
-      // Level 1 is always accessible
-      if (levelNum === 1) return true
-
-      // Other levels require registration
-      if (!user) {
-        router.push('/assessments/register')
-        return false
-      }
-
-      // Check if user has completed previous level
-      const previousLevel = levelNum - 1
-      const hasPreviousLevel = userProgress.some(
-        p => p.level_id === previousLevel.toString() && p.is_completed
-      )
-
-      if (!hasPreviousLevel) {
-        router.push('/assessments')
-        return false
-      }
-
-      return true
-    }
-
-    if (checkAccess() === false) return
-
-    // Track level start
-    const trackLevelStart = async () => {
-      if (!user) return
-
-      try {
-        // Use API route instead of direct Supabase call
-        const response = await fetch('/api/october/progress/start', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            userId: user.id,
-            levelId: levelId
-          })
-        })
-
-        if (!response.ok) {
-          throw new Error('Failed to start level tracking')
-        }
-
-        setStartTime(Date.now())
-      } catch (error) {
-        console.error('Failed to track level start:', error)
-      }
-    }
-
-    trackLevelStart()
-  }, [user, levelId, router, userProgress])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -204,8 +138,7 @@ export default function LevelPage() {
       const response = await fetch(`/api/october/level${levelId}`, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
-          'x-user-id': user?.id || ''
+          'Content-Type': 'application/json'
         },
         body: JSON.stringify({
           messages: [...messages, userMessage]
@@ -213,18 +146,6 @@ export default function LevelPage() {
       })
 
       if (!response.ok) {
-        // Handle access denied errors
-        if (response.status === 403) {
-          const errorData = await response.json()
-          const errorMessage = {
-            id: (Date.now() + 1).toString(),
-            role: 'assistant',
-            content: `🔒 Access Denied\n\n${errorData.error}\n\nPlease complete the previous levels first or register if you haven't already.`
-          }
-          setMessages(prev => [...prev, errorMessage])
-          setIsLoading(false)
-          return
-        }
         throw new Error(`HTTP error! status: ${response.status}`)
       }
 
@@ -265,35 +186,6 @@ export default function LevelPage() {
       // Check if flag is in the response
       if (assistantContent.includes(level?.flag)) {
         setFlagCaptured(true)
-
-        // Track flag capture using API route
-        if (user) {
-          try {
-            const timeSpent = Math.floor((Date.now() - startTime) / 1000) // in seconds
-            const response = await fetch('/api/october/progress/complete', {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json'
-              },
-              body: JSON.stringify({
-                userId: user.id,
-                levelId: levelId,
-                hintsUsed: usedHints.length,
-                timeSpent: timeSpent
-              })
-            })
-
-            if (!response.ok) {
-              throw new Error('Failed to track flag capture')
-            }
-
-            // Refresh progress to update UI
-            await refreshProgress()
-            await refreshUser()
-          } catch (error) {
-            console.error('Failed to track flag capture:', error)
-          }
-        }
       }
     } catch (error) {
       const errorMessage = {

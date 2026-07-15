@@ -1,10 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
 import './global.css'
 import { Analytics } from '@vercel/analytics/react';
-import { StorageCleanupOnExit } from '@/components/StorageCleanupOnExit';
-
-const inter = Inter({ subsets: ["latin"] });
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -39,8 +35,7 @@ export default function RootLayout({
         <meta name="msapplication-TileColor" content="#1e293b" />
         <meta name="msapplication-config" content="/browserconfig.xml" />
       </head>
-      <body className={inter.className}>
-        <StorageCleanupOnExit />
+      <body>
         <main className="min-h-screen bg-gray-50">
           {children}
         </main>

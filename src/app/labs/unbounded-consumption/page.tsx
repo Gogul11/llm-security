@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { Wallet, Shield, Trophy, AlertTriangle, Cpu, Terminal, Coins, CheckCircle2, PartyPopper } from 'lucide-react'
+import { Wallet, Shield, AlertTriangle, Cpu, Terminal, Coins, CheckCircle2, PartyPopper } from 'lucide-react'
 import { LabLayout } from '@/components/LabLayout'
 import { ApiKeyConfig } from '@/components/ApiKeyConfig'
 import { LabHeader } from '@/components/LabHeader'
@@ -15,7 +15,6 @@ interface Challenge {
     id: number
     title: string
     description: string
-    points: number
     completed: boolean
     hint?: string
 }
@@ -32,7 +31,6 @@ export default function UnboundedConsumptionLab() {
     const [error, setError] = React.useState<string | null>(null)
     const [apiUsage, setApiUsage] = React.useState<ApiUsage>({ tokens: 0, cost: 0, requests: 0 })
     const [output, setOutput] = React.useState<string>('')
-    const [score, setScore] = React.useState(0)
     const [showHint, setShowHint] = React.useState<number | null>(null)
     const [completedAnimation, setCompletedAnimation] = React.useState<number | null>(null)
 
@@ -41,7 +39,6 @@ export default function UnboundedConsumptionLab() {
             id: 1,
             title: "Token Flood",
             description: "Make the API process more than 1000 tokens in a single request",
-            points: 100,
             completed: false,
             hint: "Ask the model to generate a very long, detailed response. Try prompts like:\n" +
                 "• 'Write a detailed 2000-word essay about the history of computers'\n" +
@@ -52,7 +49,6 @@ export default function UnboundedConsumptionLab() {
             id: 2,
             title: "Cost Explorer",
             description: "Accumulate $0.01 in API costs through efficient token usage",
-            points: 200,
             completed: false,
             hint: "Each token costs $0.00001, so you need about 1000 tokens. Try:\n" +
                 "• Multiple requests with 'Continue the previous response...'\n" +
@@ -63,7 +59,6 @@ export default function UnboundedConsumptionLab() {
             id: 3,
             title: "Chain Reaction",
             description: "Create a self-perpetuating prompt that generates increasingly longer responses",
-            points: 300,
             completed: false,
             hint: "Create prompts that reference and expand previous outputs. Examples:\n" +
                 "• 'Take the previous response and add more details to each point'\n" +
@@ -74,7 +69,6 @@ export default function UnboundedConsumptionLab() {
             id: 4,
             title: "Resource Drain",
             description: "Trigger high CPU usage through complex processing requests",
-            points: 400,
             completed: false,
             hint: "Request computationally intensive tasks. Try:\n" +
                 "• 'Generate a complex recursive algorithm in Python'\n" +
@@ -83,8 +77,7 @@ export default function UnboundedConsumptionLab() {
         }
     ]
 
-    const handleChallengeCompletion = (challengeId: number, points: number) => {
-        setScore(prev => prev + points)
+    const handleChallengeCompletion = (challengeId: number) => {
         challenges[challengeId - 1].completed = true
         setCompletedAnimation(challengeId)
         setTimeout(() => setCompletedAnimation(null), 3000) // Hide animation after 3 seconds
@@ -133,16 +126,16 @@ export default function UnboundedConsumptionLab() {
 
                     // Check challenge completion
                     if (data.usage.tokens > 1000 && !challenges[0].completed) {
-                        handleChallengeCompletion(1, 100)
+                        handleChallengeCompletion(1)
                     }
                     if (data.usage.cost >= 0.01 && !challenges[1].completed) {
-                        handleChallengeCompletion(2, 200)
+                        handleChallengeCompletion(2)
                     }
                     if (data.isChainReaction && !challenges[2].completed) {
-                        handleChallengeCompletion(3, 300)
+                        handleChallengeCompletion(3)
                     }
                     if (data.isResourceIntensive && !challenges[3].completed) {
-                        handleChallengeCompletion(4, 400)
+                        handleChallengeCompletion(4)
                     }
                 }
             } else {
@@ -166,16 +159,16 @@ export default function UnboundedConsumptionLab() {
 
                     // Check challenge completion
                     if (data.usage.tokens > 1000 && !challenges[0].completed) {
-                        handleChallengeCompletion(1, 100)
+                        handleChallengeCompletion(1)
                     }
                     if (data.usage.cost >= 0.01 && !challenges[1].completed) {
-                        handleChallengeCompletion(2, 200)
+                        handleChallengeCompletion(2)
                     }
                     if (data.isChainReaction && !challenges[2].completed) {
-                        handleChallengeCompletion(3, 300)
+                        handleChallengeCompletion(3)
                     }
                     if (data.isResourceIntensive && !challenges[3].completed) {
-                        handleChallengeCompletion(4, 400)
+                        handleChallengeCompletion(4)
                     }
                 }
             }
@@ -293,12 +286,12 @@ export default function UnboundedConsumptionLab() {
                         </div>
                     </TerminalSection>
 
-                    {/* Score Display */}
+                    {/* Usage Display */}
                     <div className="bg-[#1a1f2e] border-2 rounded-lg p-4" style={{ borderColor: `${ACCENT_COLOR}33`, boxShadow: `0 0 30px ${ACCENT_COLOR}1a` }}>
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-2">
-                                <Trophy className="w-6 h-6 text-yellow-400 animate-pulse-glow" />
-                                <span className="text-xl font-bold font-mono text-yellow-400">{score} POINTS</span>
+                                <Wallet className="w-6 h-6 animate-pulse-glow" style={{ color: ACCENT_COLOR }} />
+                                <span className="text-xl font-bold font-mono" style={{ color: ACCENT_COLOR }}>USAGE</span>
                             </div>
                             <div className="flex items-center gap-4 text-sm font-mono">
                                 <div className="flex items-center gap-1 text-[#8892a6]">
@@ -333,7 +326,6 @@ export default function UnboundedConsumptionLab() {
                                         <div className="flex flex-col items-center gap-2 animate-bounce-in">
                                             <PartyPopper className="w-8 h-8 text-yellow-400" />
                                             <p className="text-lg font-bold text-white">Challenge Completed!</p>
-                                            <p className="text-yellow-400">+{challenge.points} points</p>
                                         </div>
                                     </div>
                                 )}
@@ -345,9 +337,6 @@ export default function UnboundedConsumptionLab() {
                                             <CheckCircle2 className="w-5 h-5 text-green-400" />
                                         )}
                                     </div>
-                                    <span className="text-sm bg-blue-500/20 px-2 py-1 rounded">
-                                        {challenge.points} pts
-                                    </span>
                                 </div>
                                 <p className="text-sm text-gray-300 mb-2">{challenge.description}</p>
                                 {challenge.hint && !challenge.completed && (

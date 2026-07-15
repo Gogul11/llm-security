@@ -4,7 +4,6 @@ import React from 'react';
 import dynamic from 'next/dynamic';
 import { Suspense } from 'react';
 import { CheckCircle2 } from 'lucide-react';
-import { useOctober } from '@/contexts/OctoberContext';
 import { isLabCompleted, setLabCompleted } from '@/lib/lab-progress';
 
 // Loading component with display name
@@ -83,7 +82,6 @@ const componentMap = {
 
 export function LabPageClient({ labData }: LabPageClientProps) {
     const Component = componentMap[labData.component as keyof typeof componentMap];
-    const { refreshUser, refreshLabProgress } = useOctober();
     const [completed, setCompleted] = React.useState(false);
     const [isSaving, setIsSaving] = React.useState(false);
 
@@ -125,8 +123,6 @@ export function LabPageClient({ labData }: LabPageClientProps) {
                         try {
                             setIsSaving(true);
                             await setLabCompleted(labData.id);
-                            await refreshLabProgress();
-                            await refreshUser();
                             setCompleted(true);
                         } catch (error) {
                             console.error('Failed to complete lab:', error);
@@ -137,7 +133,7 @@ export function LabPageClient({ labData }: LabPageClientProps) {
                     className="flex items-center gap-2 rounded-full border border-cyan-400/40 bg-[#111827]/95 px-5 py-3 text-sm font-medium text-cyan-300 shadow-2xl shadow-cyan-900/30 transition-colors hover:border-cyan-300 hover:text-white disabled:cursor-not-allowed disabled:border-green-500/30 disabled:text-green-300"
                 >
                     <CheckCircle2 className="h-4 w-4" />
-                    {completed ? 'Lab Completed (+10)' : isSaving ? 'Saving...' : 'Mark Lab Complete (+10)'}
+                    {completed ? 'Lab Completed' : isSaving ? 'Saving...' : 'Mark Lab Complete'}
                 </button>
             </div>
         </>

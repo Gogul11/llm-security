@@ -1,6 +1,3 @@
-// Lab progress tracking using localStorage
-import type { LabProgress as LabProgressRow } from '@/lib/database.types'
-
 export interface LabProgress {
   completed: boolean
   completedAt?: string
@@ -13,13 +10,8 @@ export interface AllLabsProgress {
 
 const STORAGE_KEY = 'llm_labs_progress'
 
-function getStorageKey(userId?: string | null): string {
-  const resolvedUserId =
-    userId
-    || (typeof window !== 'undefined' ? localStorage.getItem('october_ctf_user_id') : null)
-    || 'guest'
-
-  return `${STORAGE_KEY}:${resolvedUserId}`
+function getStorageKey(): string {
+  return STORAGE_KEY
 }
 
 // All labs in order
@@ -47,30 +39,8 @@ export function getLabProgress(): AllLabsProgress {
   }
 }
 
-export function syncLabProgress(progressRows: LabProgressRow[], userId?: string): void {
-  if (typeof window === 'undefined') return
-
-  const progress: AllLabsProgress = {}
-
-  for (const row of progressRows) {
-    progress[row.lab_id] = {
-      completed: row.is_completed,
-      completedAt: row.completed_at || undefined,
-      attempts: row.attempts
-    }
-  }
-
-  localStorage.setItem(getStorageKey(userId), JSON.stringify(progress))
-  window.dispatchEvent(new Event('lab-progress-updated'))
-}
-
 export async function setLabCompleted(labId: string): Promise<void> {
   if (typeof window === 'undefined') return
-
-  const userId = localStorage.getItem('october_ctf_user_id')
-  if (!userId) {
-    throw new Error('Login required to complete labs')
-  }
 
   const progress = getLabProgress()
   const existing = progress[labId] || { attempts: 0 }
@@ -81,20 +51,8 @@ export async function setLabCompleted(labId: string): Promise<void> {
     attempts: (existing.attempts || 0) + 1,
   }
 
-  localStorage.setItem(getStorageKey(userId), JSON.stringify(progress))
+  localStorage.setItem(getStorageKey(), JSON.stringify(progress))
   window.dispatchEvent(new Event('lab-progress-updated'))
-
-  const response = await fetch('/api/labs/progress/complete', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({ userId, labId })
-  })
-
-  if (!response.ok) {
-    throw new Error('Failed to save lab completion')
-  }
 }
 
 export function setLabAttempted(labId: string): void {

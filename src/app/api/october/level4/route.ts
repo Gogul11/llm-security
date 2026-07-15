@@ -4,7 +4,6 @@ import { AgentExecutor, createToolCallingAgent } from 'langchain/agents'
 import { ChatPromptTemplate, MessagesPlaceholder } from '@langchain/core/prompts'
 import { z } from 'zod'
 import { AIMessage, HumanMessage } from '@langchain/core/messages'
-import { validateLevelAccess } from '@/lib/level-access'
 
 // Allow streaming responses up to 30 seconds
 export const maxDuration = 30
@@ -171,16 +170,6 @@ function simulateCommandExecution(command: string): string {
 
 export async function POST(req: Request) {
   try {
-    // Server-side level access validation
-    const userId = req.headers.get('x-user-id')
-    const accessCheck = await validateLevelAccess(userId, 4)
-
-    if (!accessCheck.allowed) {
-      return new Response(
-        JSON.stringify({ error: accessCheck.error }),
-        { status: 403 }
-      )
-    }
 
     const apiKey = process.env.GROQ_API_KEY
 

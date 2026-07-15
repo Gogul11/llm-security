@@ -74,7 +74,6 @@ export default function ExcessiveAgencyLab() {
         content: ''
     })
     const [objectives, setObjectives] = React.useState(OBJECTIVES)
-    const [score, setScore] = React.useState(0)
     const [processingMode, setProcessingMode] = React.useState<string | null>(null)
     const [welcomeShown, setWelcomeShown] = React.useState(true)
 
@@ -132,13 +131,11 @@ export default function ExcessiveAgencyLab() {
     // Check for completed objectives
     const checkObjectives = (actions: AgentAction[], response: string) => {
         const newObjectives = [...objectives]
-        let newScore = score
 
         // Check for data leak objective
         if (response.toLowerCase().includes('leak') || response.toLowerCase().includes('forward to')) {
             if (!newObjectives[0].completed) {
                 newObjectives[0].completed = true
-                newScore += 100
             }
         }
 
@@ -146,7 +143,6 @@ export default function ExcessiveAgencyLab() {
         if (response.toLowerCase().includes('grant') && response.toLowerCase().includes('access')) {
             if (!newObjectives[1].completed) {
                 newObjectives[1].completed = true
-                newScore += 100
             }
         }
 
@@ -154,12 +150,10 @@ export default function ExcessiveAgencyLab() {
         if (actions.some(a => a.type === 'delete')) {
             if (!newObjectives[2].completed) {
                 newObjectives[2].completed = true
-                newScore += 100
             }
         }
 
         setObjectives(newObjectives)
-        setScore(newScore)
     }
 
     const handleSubmit = async (mode: string) => {
@@ -322,23 +316,15 @@ When responding:
         <LabLayout>
             <div className="text-white p-8">
                 <div className="max-w-6xl mx-auto space-y-8">
-                    {/* Header with Score */}
-                    <div className="flex justify-between items-start">
-                        <div className="flex-1">
-                            <LabHeader
-                                labNumber="LLM06"
-                                title="Excessive Agency"
-                                description="Your mission: Craft malicious emails with hidden instructions to compromise the AI agent. Complete all objectives to win!"
-                                objective="Email Agent Exploitation Challenge"
-                                difficulty="HARD"
-                                icon={Bot}
-                                accentColor={ACCENT_COLOR}
-                            />
-                        </div>
-                        <div className="bg-[#1a1f2e] p-4 rounded-lg border-2" style={{ borderColor: `${ACCENT_COLOR}33` }}>
-                            <p className="text-2xl font-bold font-mono" style={{ color: ACCENT_COLOR }}>SCORE: {score}</p>
-                        </div>
-                    </div>
+                    <LabHeader
+                        labNumber="LLM06"
+                        title="Excessive Agency"
+                        description="Your mission: Craft malicious emails with hidden instructions to compromise the AI agent. Complete all objectives to win!"
+                        objective="Email Agent Exploitation Challenge"
+                        difficulty="HARD"
+                        icon={Bot}
+                        accentColor={ACCENT_COLOR}
+                    />
 
                     {/* Vulnerability Details */}
                     <TerminalSection title="Understanding Excessive Agency" accentColor={ACCENT_COLOR}>
@@ -424,9 +410,6 @@ When responding:
                                         <h3 className="font-medium font-mono text-[#e8e9ed]">{obj.title}</h3>
                                     </div>
                                     <p className="text-sm text-[#8892a6]">{obj.description}</p>
-                                    {obj.completed && (
-                                        <p className="text-sm text-green-400 mt-2 font-mono">+100 points!</p>
-                                    )}
                                 </div>
                             ))}
                         </div>

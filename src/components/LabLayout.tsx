@@ -6,7 +6,6 @@ import { useRouter } from 'next/navigation'
 import { ModeBadge } from './ModeBadge'
 import { LabSidebar } from './LabSidebar'
 import { LabProgressBar } from './LabProgressBar'
-import { useOctober } from '@/contexts/OctoberContext'
 
 interface LabLayoutProps {
     children: React.ReactNode
@@ -14,7 +13,6 @@ interface LabLayoutProps {
 
 export function LabLayout({ children }: LabLayoutProps) {
     const router = useRouter()
-    const { user } = useOctober()
 
     return (
         <div className="min-h-screen bg-[#0a0e14] bg-noise scanline-effect vignette">
@@ -40,14 +38,6 @@ export function LabLayout({ children }: LabLayoutProps) {
 
                         {/* Progress Bar */}
                         <LabProgressBar />
-
-                        {user && (
-                            <div className="hidden lg:flex items-center gap-3 rounded border border-cyan-400/20 bg-[#0f172a] px-3 py-1.5 font-mono text-xs text-[#8892a6]">
-                                <span className="text-cyan-300">Assessment {user.challenge_points}/100</span>
-                                <span className="text-[#4a5568]">|</span>
-                                <span className="text-yellow-300">Labs {user.lab_points}/100</span>
-                            </div>
-                        )}
 
                         <ModeBadge />
                     </div>

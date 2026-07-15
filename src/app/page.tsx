@@ -88,22 +88,16 @@ export default function Home() {
 
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Link
-                href="/assessments/register"
+                href="/labs"
                 className="rounded-lg border border-cyan-400/30 bg-[#1a1f2e] px-5 py-3 text-sm font-medium text-cyan-300 transition-colors hover:border-cyan-400/60 hover:text-white"
               >
-                Register
-              </Link>
-              <Link
-                href="/assessments/login"
-                className="rounded-lg border border-cyan-400/30 bg-[#1a1f2e] px-5 py-3 text-sm font-medium text-cyan-300 transition-colors hover:border-cyan-400/60 hover:text-white"
-              >
-                Login
+                Labs
               </Link>
               <Link
                 href="/assessments"
                 className="rounded-lg border border-[#ffbe0b]/30 bg-[#1a1f2e] px-5 py-3 text-sm font-medium text-[#ffbe0b] transition-colors hover:border-[#ffbe0b]/60 hover:text-white"
               >
-                Assessment
+                Assessments
               </Link>
             </div>
 

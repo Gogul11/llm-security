@@ -79,36 +79,18 @@ export default function LabsIndexPage() {
           </Link>
           <h1 className="mt-4 font-display text-4xl text-[#e8e9ed]">Labs Directory</h1>
           <p className="mt-3 max-w-2xl text-[#8892a6]">
-            Direct entry points for the main lab environment and the assessments challenge routes.
+            Direct entry points for the lab environment and the assessments challenge route.
           </p>
         </div>
 
-        <div className="mb-10 grid gap-4 md:grid-cols-2">
-          <Link
-            href="/assessments/register"
-            className="rounded-xl border border-cyan-500/20 bg-[#1a1f2e] p-5 transition-colors hover:border-cyan-400/50"
-          >
-            <div className="text-sm text-cyan-400">Assessments</div>
-            <div className="mt-1 text-xl font-semibold">Register</div>
-            <div className="mt-2 text-sm text-[#8892a6]">Create a challenge account.</div>
-          </Link>
-
-          <Link
-            href="/assessments/login"
-            className="rounded-xl border border-cyan-500/20 bg-[#1a1f2e] p-5 transition-colors hover:border-cyan-400/50"
-          >
-            <div className="text-sm text-cyan-400">Assessments</div>
-            <div className="mt-1 text-xl font-semibold">Login</div>
-            <div className="mt-2 text-sm text-[#8892a6]">Sign in to continue the challenge.</div>
-          </Link>
-
+        <div className="mb-10">
           <Link
             href="/assessments"
-            className="rounded-xl border border-cyan-500/20 bg-[#1a1f2e] p-5 transition-colors hover:border-cyan-400/50 md:col-span-2"
+            className="block rounded-xl border border-cyan-500/20 bg-[#1a1f2e] p-5 transition-colors hover:border-cyan-400/50"
           >
             <div className="text-sm text-cyan-400">Assessments</div>
             <div className="mt-1 text-xl font-semibold">Assessments Challenge</div>
-            <div className="mt-2 text-sm text-[#8892a6]">Open the full CTF challenge hub.</div>
+            <div className="mt-2 text-sm text-[#8892a6]">Open the CTF challenge hub.</div>
           </Link>
         </div>
 
